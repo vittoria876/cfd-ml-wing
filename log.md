@@ -342,3 +342,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   CD = 0.00800, CL ≈ 0 | CD = 0.01123, CL = 1.0693
 - Coarse y⁺ max: 1.43 (0°), 3.32 (10°), 4.46 (15°) → about 2× medium,
   close to the sublayer edge (~5) at 15°
+- Coarse α = 15° clean rerun: CD = 0.02040, CL = 1.4821 (same as the
+  double run to 4 digits → that result wasn't affected, but the clean one is used)
+- Coarse results complete:
+  | α | CL | CD | y⁺ max |
+  | 0° | ≈ 0 | 0.00800 | 1.43 |
+  | 10° | 1.0693 | 0.01123 | 3.32 |
+  | 15° | 1.4821 | 0.02040 | 4.46 |
