@@ -286,3 +286,27 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   setup: k/a∞² = 9×10⁻⁹, ω·μ∞/(ρ∞·a∞²) = 10⁻⁶ (same as setup_case.py)
 - Note: NASA's lifting results use a point-vortex farfield correction and
   ~500c grids; this setup uses a 100c farfield without correction
+
+### Comparison with NASA's SST results (TMR, 897×257 grid)
+- Codes: CFL3D, FUN3D, NTS (SSTm; NASA notes SST/SSTm give very close results);
+  freestream Tu = 0.052%, νt/ν = 0.009 (same as this setup)
+
+| | This CFD | NASA SST (avg of 3 codes) | Δ | Ladson |
+|---|---|---|---|---|
+| CL 10° | 1.0656 | 1.0794 | −1.3% | ≈ 1.063 |
+| CL 15° | 1.4972 | 1.5092 | −0.8% | ≈ 1.500 |
+| CD 0° | 0.00787 | 0.00809 | −2.7% | 0.00808 |
+| CD 10° | 0.01213 | 0.01247 | −2.7% | ≈ 0.0117 |
+| CD 15° | 0.02110 | 0.02227 | −5.3% | ≈ 0.0179 |
+
+- The +18% drag at 15° vs experiment is a property of the SST model:
+  NASA's codes overpredict it by ~24%. This setup reproduces the model behaviour
+- Agreement with NASA codes within 1–3% (5% for CD at 15°); NASA reports
+  code-to-code spread of up to ~1% in lift and ~5% in drag
+- Lift ~1% lower than NASA: consistent with compressibility (NASA codes at
+  M = 0.15, this setup incompressible; Prandtl–Glauert factor 1/√(1−M²) ≈ 1.011
+  → corrected CL 1.078 at 10°, 1.514 at 15°). Other contributors: coarser grid
+  (60k vs ~230k cells), 100c farfield without point-vortex correction
+- NASA: their results are "representative, not truth" (no thorough grid study)
+- Downloaded n0012cp_cfl3d_sst.dat (Cp) and n0012clcd_cfl3d_sst.dat
+  into references/ for the Cp comparison
