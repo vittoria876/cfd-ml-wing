@@ -75,8 +75,14 @@ with experimental data
   Decision: switch from hybrid BL mesh to a structured C-mesh (all hex),
   same topology as the NASA reference grids
 
-  - C-mesh via gmsh + gmshToFoam also failed: gmsh produced inverted and collapsed
+- C-mesh via gmsh + gmshToFoam also failed: gmsh produced inverted and collapsed
   cells in the very thin wake/outlet cells, which gmshToFoam couldn't repair.
   Decision: build the C-mesh directly with OpenFOAM's blockMesh
   ([scripts/make_blockmesh_naca0012.py](scripts/make_blockmesh_naca0012.py)),
   6 blocks (surfaces split at x ≈ 0.3), 60,000 hex cells, no conversion step
+  
+- checkMesh: 60,000 hex, 1 region, all topology checks OK, no negative volumes
+  - Max non-orthogonality 68° (avg 14.7°), max skewness 0.18
+  - Only failed check: high aspect ratio (max ~2×10⁶, 7,184 cells),
+    expected for a wall-resolved mesh; worst cells far downstream on the wake cut
+  - Cell sizes as designed: first wall cell 4.4×10⁻⁶ m, 1 mm along surface at LE/TE
