@@ -216,3 +216,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   (max ~2×10⁶, flat rectangular wake cells, expected)
 - Old α = 0° result kept in cases/naca0012_a0_oldmesh for comparison
 - Rerunning α = 0° and α = 10° in parallel on the new mesh (stage 1 to 2000)
+
+- α = 10° on the new mesh: stable (no crash; on the old mesh it diverged in 60 iterations)
+- Stage 1 to 2000: decaying oscillation from the start-up transient
+  (CL −2600 at iteration 100 → swings of ±10 by 2000), continuity errors ~5×10⁻⁵
+  → continuing stage 1 to 4000
+- α = 0° on the new mesh: CD = 0.0124, CL = 0.036 at end of stage 1 (2000);
+  much faster than on the old mesh (CD = −0.42 at 1500) → stage 2 started
