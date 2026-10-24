@@ -265,6 +265,7 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 
 ### Setup used for the validation results (α = 0°, 10°, 15°)
 - Mesh: [scripts/make_cmesh_naca0012.py](scripts/make_cmesh_naca0012.py)
+  (commit 8d2a727)
   (single-block C-grid, final version with constant first cell along the wake)
   - 150 cells per surface, 100 along the wake, 120 wall-normal → 60,000 cells
   - First cell 4.46×10⁻⁶ m (wall and wake cut), 1 mm along the surface at LE/TE
