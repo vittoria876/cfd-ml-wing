@@ -11,6 +11,7 @@ ap.add_argument("--nu", type=float, default=8.67e-6, help="kinematic viscosity [
 ap.add_argument("--mach", type=float, default=0.15, help="Mach number (for k, omega)")
 ap.add_argument("--iters", type=int, default=6000, help="maximum iterations")
 ap.add_argument("--mesh", default="../cases/naca0012", help="case containing the mesh")
+ap.add_argument("--name", default="naca0012", help="case name prefix")
 args = ap.parse_args()
 
 # ---- Derived values ----
@@ -25,7 +26,7 @@ w_inf = 1e-6 * c_snd**2 / args.nu
 nut_inf = k_inf / w_inf
 
 # ---- Fresh case folder with a copy of the mesh ----
-case = Path(f"../cases/naca0012_a{args.alpha:g}")
+case = Path(f"../cases/{args.name}_a{args.alpha:g}")
 if case.exists():
     shutil.rmtree(case)
 for d in ("0", "constant", "system"):
