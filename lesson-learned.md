@@ -45,6 +45,11 @@
   growing ones are not
 - If residuals plateau but forces are stable, average the forces over the last
   part of the run and report the variation as an uncertainty
+- The initial field affects the path to convergence, not the converged answer
+  (for flows with a single steady state). Initialising a new angle from a
+  converged neighbouring angle (`mapFields`) avoids violent start-up transients.
+  Near stall, multiple steady states can exist: approach high angles from below,
+  like the experiment
 
 **Validation**
 - Compare against the right data: tripped experiments (Ladson) for fully
