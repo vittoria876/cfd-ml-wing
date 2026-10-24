@@ -194,3 +194,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   Fix: straight grid lines near the TE (surface is almost flat there), wall-normal
   start blended in from 0.1 to 0.4 chords ahead of the TE
 - The built-in check worked as intended: the bad mesh was never written
+
+- Second version written: 60,000 cells, all areas positive
+  - Worst neighbour size ratio 0.50 (old mesh: 0.04), located in the far wake
+    near the outlet → size jumps solved
+  - checkMesh: non-orthogonality max 84°, avg 8°; 450 faces > 70°
+    → locating them before running
+  - Max aspect ratio ~10⁵ (5220 cells above the threshold)
