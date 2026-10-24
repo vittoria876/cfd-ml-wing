@@ -190,3 +190,40 @@ print(f"Case written:  {case}")
 print(f"alpha = {args.alpha:g} deg, U = ({Ux:.4f}, {Uy:.4f}) m/s")
 print(f"k_inf = {k_inf:.4g} m2/s2, omega_inf = {w_inf:.4g} 1/s, "
       f"nut/nu = {nut_inf / args.nu:.4f}")
+
+write("system/fvSolution.2nd", """solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-7;
+        relTol          0.1;
+    }
+    "(U|k|omega)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.1;
+    }
+}
+
+SIMPLE
+{
+    consistent      yes;
+    nNonOrthogonalCorrectors 1;
+    residualControl
+    {
+        p               1e-6;
+        U               1e-7;
+        "(k|omega)"     1e-7;
+    }
+}
+
+relaxationFactors
+{
+    fields          { p 1; }
+    equations       { U 0.9; "(k|omega)" 0.7; }
+}
+""")
