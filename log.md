@@ -166,3 +166,24 @@ than gmsh + gmshToFoam, because there's no conversion step to break
 - CL = 0.0026 (CFD) vs ≈ −0.01 (Ladson, experimental offset)
 - y⁺ on airfoil: min 0.08, max 0.63, average 0.43 ✓ (target ≤ 1)
 Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
+
+### Mesh redesign (single-block C-grid)
+- α = 10° diverged within ~60 iterations. The blow-up was located near the LE,
+  lower side (U ≈ 7×10⁴ m/s by iteration 27; y⁺ max 1239)
+- Mesh quality fields (`checkMesh -writeFields '(cellVolumeRatio ...)'`) showed
+  size jumps up to ~25× along the block boundaries: the curved split lines
+  (x ≈ 0.3) and the vertical line through the TE. The lower split line passes
+  exactly where the α = 10° blow-up started
+- Root cause: in the 6-block layout, the front block fans out around the LE while
+  the rear blocks are narrow strips. Cell sizes can be matched at the wall and at
+  the far field, but not in between, so any fan/strip junction creates jumps
+- New approach ([scripts/make_cmesh_naca0012.py](scripts/make_cmesh_naca0012.py)):
+  single-block C-grid computed in Python and written directly in OpenFOAM format
+  (no blockMesh, no conversion)
+  - Inner C: wake → lower surface → LE → upper surface → wake; outer C: straight
+    far-field lines + semicircle (R = 100c) around the TE
+  - Grid lines start normal to the wall and bend into straight lines
+  - Wake cut points merged; first cell 4.46 µm on the wall, growing to 5 mm
+    along the wake cut at the outlet
+  - Built-in check: positive cell areas + worst neighbour size ratio
+- α = 0° to be rerun on the new mesh (old result CD = 0.00844 as a sanity check)
