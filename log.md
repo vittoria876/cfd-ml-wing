@@ -250,3 +250,22 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 
 - α = 15°: initialised from the converged α = 10° solution
   (chain 0° → 10° → 15°, increasing angle like the experiment)
+
+### Result α = 15° (single-block C-grid)
+- Initialised from the converged α = 10° solution (mapFields); stage 1 to 1500,
+  stage 2 (second order + SIMPLEC) to 8000
+- CL = 1.4972, CD = 0.02110 (average 6000–8000, fully steady)
+- Ladson measured at 15.24°–15.27° → corrected to 15.00° using local slopes
+  (dCL/dα ≈ 0.073/deg, dCD/dα ≈ 0.0017–0.0029/deg): CL ≈ 1.500, CD ≈ 0.0179
+- CL −0.2%, CD +18% vs Ladson
+- y⁺ on airfoil: min 0.03, max 2.12, average 0.57
+- Drag overprediction near stall: expected weak spot of RANS (trailing-edge
+  boundary layer close to separation); to be checked against NASA's SST results
+  from other codes and in the mesh independence study
+
+### Summary of force validation
+| α | CL (CFD) | CL (Ladson) | ΔCL | CD (CFD) | CD (Ladson) | ΔCD |
+|---|---|---|---|---|---|---|
+| 0° | 0.0000 | ≈ 0 | – | 0.00787 | 0.00808 | −2.6% |
+| 10° | 1.0656 | 1.063 | +0.2% | 0.01213 | 0.0117 | +3.7% |
+| 15° | 1.4972 | 1.500 | −0.2% | 0.02110 | 0.0179 | +18% |
