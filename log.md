@@ -321,3 +321,9 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   same angle (`mapFields -consistent` between different meshes) → independent
   runs, no start-up transient
 - setup_case.py: new `--name` option; status.sh accepts case names
+- Meshes generated: coarse 15,120 / medium 60,000 / fine 240,000 cells
+  - Worst neighbour size ratio: 0.59 / 0.77 / 0.88
+  - Max non-orthogonality: 82° (24 faces > 70°) / 65° / 31°
+    → coarse mesh to be checked (likely where grid lines turn from
+    wall-normal to straight; same turn over fewer cells = larger angle)
+- Fine runs (α = 0°, 10°, 15°) started, initialised from the medium solutions
