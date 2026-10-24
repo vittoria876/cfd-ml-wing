@@ -56,3 +56,9 @@
   turbulent RANS
 - Experimental offsets (CL ≈ −0.01 at α = 0°) are not CFD errors
 - First result: CD within 4.5% of experiment at α = 0°, y⁺ < 1
+- Compare against other CFD codes with the same turbulence model, not only
+  experiments: it separates model limitations (shared by all codes) from
+  setup errors (only yours). Here, the +18% drag at 15° turned out to be the
+  SST model itself
+- Account for compressibility when comparing an incompressible solver with
+  compressible reference results, even at low Mach (≈1% in lift at M = 0.15)
