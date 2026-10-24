@@ -247,3 +247,6 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 - y⁺ on airfoil: min 0.05, max 1.63, average 0.56
   (max > 1 near the LE suction peak, as expected at 10°; still acceptable for SST,
   to be checked in the mesh study)
+
+- α = 15°: initialised from the converged α = 10° solution
+  (chain 0° → 10° → 15°, increasing angle like the experiment)
