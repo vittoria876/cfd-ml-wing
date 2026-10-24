@@ -349,3 +349,28 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   | 0° | ≈ 0 | 0.00800 | 1.43 |
   | 10° | 1.0693 | 0.01123 | 3.32 |
   | 15° | 1.4821 | 0.02040 | 4.46 |
+
+### Mesh independence study results (average over last 2000 iterations)
+| | Coarse (15k) | Medium (60k) | Fine (240k) | Medium → fine |
+|---|---|---|---|---|
+| CD 0° | 0.00800 | 0.00787 | 0.00793 | +0.8% |
+| CL 10° | 1.0693 | 1.0656 | 1.0609 | −0.4% |
+| CD 10° | 0.01123 | 0.01213 | 0.01263 | +4.1% |
+| CL 15° | 1.4821 | 1.4972 | 1.4903 | −0.5% |
+| CD 15° | 0.02040 | 0.02110 | 0.02208 | +4.6% |
+| y⁺ max (0/10/15°) | 1.4/3.3/4.5 | 0.7/1.6/2.1 | 0.4/0.8/1.1 | |
+
+- Lift mesh-independent (< 0.5% medium → fine)
+- Drag at 10°/15° still increases ~4–5% medium → fine; ~1% at 0°
+- Convergence not monotonic for all quantities (coarse level compromised:
+  y⁺ up to 4.5, skewed far-field cells near TE) → Richardson extrapolation
+  not reliable; medium–fine difference used as uncertainty:
+  ±0.5% lift, ±5% drag at higher angles (medium mesh)
+- Fine mesh vs NASA SST codes (similar grid size): CD within 1–2%
+  (+1.3% at 10°, −0.9% at 15°), CL −1.3 to −1.7% (mostly compressibility)
+  → refinement converges toward NASA's SST results: setup reproduces the model
+- Medium mesh's good drag agreement with Ladson at 10° was partly error
+  cancellation (mesh error −4% offsetting SST model error); fine mesh:
+  CD +8% (10°), +23% (15°) vs experiment, consistent with NASA's codes
+- Decision: medium mesh for the ML dataset (lift ±0.5%, drag ±5%,
+  1/4 the cost of fine); surrogate accuracy limited accordingly
