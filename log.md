@@ -35,4 +35,4 @@ with experimental data
   → matches fully turbulent RANS
 - Cp reference: Gregory & O'Reilly, R&M 3726 (1970), tripped, Re = 3×10⁶
   → better resolved suction peak; Re mismatch affects drag (~10%), not lift much
-- Files saved in references/
+- Files saved in [references/](references/)
