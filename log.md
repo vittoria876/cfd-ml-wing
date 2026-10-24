@@ -143,3 +143,8 @@ than gmsh + gmshToFoam, because there's no conversion step to break
   p residual still 2×10⁻³. Slow decay of the artificial circulation from the
   start-up transient in the large domain (p relaxation 0.3)
 - Continued stage 1 to 4000 iterations
+- Stage 1 continued to 4000: smooth, steady convergence but very slow
+  (CD 0.069 → 0.027 and CL −0.28 → −0.09 over 1100 iterations).
+  The CL asymmetry was a slowly decaying leftover from the start-up
+- Stage 2 from 4000: second-order schemes + SIMPLEC (consistent yes),
+  relaxation U 0.9, k/ω 0.7, no p relaxation, to speed up convergence
