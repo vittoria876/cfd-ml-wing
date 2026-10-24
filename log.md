@@ -148,3 +148,12 @@ than gmsh + gmshToFoam, because there's no conversion step to break
   The CL asymmetry was a slowly decaying leftover from the start-up
 - Stage 2 from 4000: second-order schemes + SIMPLEC (consistent yes),
   relaxation U 0.9, k/ω 0.7, no p relaxation, to speed up convergence
+
+- Reference ([Ladson, NASA TM 4074, 1988](https://ntrs.nasa.gov/citations/19880019495);
+  data: [references/CLCD_Ladson_expdata.dat](references/CLCD_Ladson_expdata.dat)),
+  Re = 6×10⁶, tripped, 3 grit sizes:
+  α ≈ 0°: CD = 0.0080–0.0081, CL ≈ −0.01 (experimental offset; CFD should give 0)
+  α ≈ 10°: CL = 1.071–1.081, CD = 0.0117–0.0120
+  α ≈ 15°: CL = 1.513–1.528, CD = 0.0179–0.0190
+  Stall between 17° and 18° (CL drops, CD jumps to ~0.19)
+- α = 0° at iteration 4500: CD = 0.0086 (+6% vs Ladson, still converging), CL ≈ 0
