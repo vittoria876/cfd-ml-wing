@@ -31,6 +31,11 @@
   C-grids, use a single structured block, which is what NASA's grids do
 - Building the mesh directly in the solver's own format removes conversion
   problems entirely, and lets the script check quality before writing
+- In extremely flat cells (aspect ratio > 10⁴), even a tiny height variation
+  between neighbouring columns creates huge non-orthogonality. Keep row heights
+  constant along very stretched regions (like the wake cut)
+- ParaView's Threshold filter + the Information tab (bounds, cell count)
+  locate bad cells precisely, even when they're too thin to see
 
 **Solver**
 - Difficult RANS cases need a two-stage run:
