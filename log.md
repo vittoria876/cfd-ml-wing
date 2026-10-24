@@ -70,3 +70,7 @@ with experimental data
 - gmshToFoam aborted ("Are patches in incremental order?"): the TE fan created
   a trihedron cell, which OpenFOAM doesn't support. Fix: removed FanPointsList
   from the boundary layer field
+- gmshToFoam still failed without the TE fan: 67 internal faces unmatched
+  (non-conforming mesh, most likely at the sharp TE where the BL layers meet).
+  Decision: switch from hybrid BL mesh to a structured C-mesh (all hex),
+  same topology as the NASA reference grids
