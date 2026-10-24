@@ -124,3 +124,16 @@ than gmsh + gmshToFoam, because there's no conversion step to break
 - Fix: two-stage run. Stage 1 (0–1500): first-order upwind, relaxation
   p 0.3 / U 0.5 / k,ω 0.5 for stability. Stage 2 (1500–6000): second-order
   linearUpwind for accuracy, continuing from stage 1
+
+- Stage 1 still diverged (no k/ω bounding this time). Debug run (25 iterations,
+  written every iteration) located the blow-up at the far field above/below
+  x ≈ 0–1: U reached 2×10⁸ m/s where blocks 1/2 and 3/4 meet
+- Cause: cell-size jumps between neighboring blocks at the far field
+  (~300× between blocks 1 and 2, ~1000× between block 2 and the wake block),
+  not caught by checkMesh, which only checks cells individually
+- Mesh fix: outer split point placed so the arc is shared in proportion to the
+  surface (~151°), curved split lines leaving the wall at right angles,
+  separate gradings for far-field lines vs the wake cut (edgeGrading),
+  50 + 100 surface cells so sizes match at the split
+- Lesson: check cell-size ratios between neighbors across the whole domain,
+  not just near the airfoil
