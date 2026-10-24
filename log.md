@@ -27,7 +27,7 @@
 **Next step:** build my own NACA 0012 case and compare CL/CD
 with experimental data
 
-## 2026-10-24 — NACA 0012 validation: conditions and reference data
+## 2026-10-23 — NACA 0012 validation: conditions and reference data
 - Reference case: NASA TMR "2D NACA 0012 Airfoil Validation"
 - Conditions: M = 0.15, Re = 6×10⁶, α = 0°, 10°, 15°
 - OpenFOAM inputs: c = 1 m, U∞ = 52 m/s, ν = 8.67×10⁻⁶ m²/s
@@ -35,4 +35,3 @@ with experimental data
   → matches fully turbulent RANS
 - Cp reference: Gregory & O'Reilly, R&M 3726 (1970), tripped, Re = 3×10⁶
   → better resolved suction peak; Re mismatch affects drag (~10%), not lift much
-- Files saved in `references/`
