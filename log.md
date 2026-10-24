@@ -66,3 +66,7 @@ with experimental data
 
 ![Mesh overview](scripts/naca0012_mesh_overview.png)
 ![Leading edge layers](scripts/naca0012_mesh_LE.png)
+
+- gmshToFoam aborted ("Are patches in incremental order?"): the TE fan created
+  a trihedron cell, which OpenFOAM doesn't support. Fix: removed FanPointsList
+  from the boundary layer field
