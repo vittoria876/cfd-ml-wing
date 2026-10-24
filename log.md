@@ -310,3 +310,14 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 - NASA: their results are "representative, not truth" (no thorough grid study)
 - Downloaded n0012cp_cfl3d_sst.dat (Cp) and n0012clcd_cfl3d_sst.dat
   into references/ for the Cp comparison
+
+### Mesh independence study
+- Three levels, refinement factor 2 in each direction (all spacings scaled together):
+  coarse ≈ 15k cells (first cell 8.9 µm), medium 60k (4.46 µm, validated),
+  fine 240k (2.2 µm)
+- [scripts/make_cmesh_naca0012.py](scripts/make_cmesh_naca0012.py) now takes
+  `--refine` (0.5 / 1 / 2) and `--case`; default = validated medium mesh
+- Coarse and fine runs initialised from the converged medium solution at the
+  same angle (`mapFields -consistent` between different meshes) → independent
+  runs, no start-up transient
+- setup_case.py: new `--name` option; status.sh accepts case names
