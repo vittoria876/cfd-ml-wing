@@ -165,3 +165,4 @@ than gmsh + gmshToFoam, because there's no conversion step to break
 - CD = 0.00844 ± 0.00006 (CFD) vs 0.00808 (Ladson, mean of 5) → +4.5%
 - CL = 0.0026 (CFD) vs ≈ −0.01 (Ladson, experimental offset)
 - y⁺ on airfoil: min 0.08, max 0.63, average 0.43 ✓ (target ≤ 1)
+Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
