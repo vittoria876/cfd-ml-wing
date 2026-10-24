@@ -44,5 +44,8 @@ with experimental data
 - Check: at x = 1 the bracket sums to exactly 0, so the trailing edge is closed
 - NASA's own points file for this airfoil also saved in [references/](references/)
 
-- Geometry script `scripts/naca0012.py`: 399 points, cosine spacing.
+- Geometry script [scripts/naca0012.py](scripts/naca0012.py): 399 points, cosine spacing.
   Check: max thickness 0.1190 at x = 0.297 ✓ (= 0.12 / 1.0089, NASA rescaling)
+- Coordinates: [scripts/naca0012_tmr.dat](scripts/naca0012_tmr.dat)
+
+![NACA 0012 geometry](scripts/naca0012_tmr.png)
