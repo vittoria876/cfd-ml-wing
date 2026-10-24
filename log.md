@@ -235,3 +235,15 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   is closer to experiment and 6× steadier (the old wobble was mesh-related)
 - CD differs by ~7% between two meshes of similar size → mesh independence
   study needed to find the mesh-converged value
+
+### Result α = 10° (single-block C-grid)
+- Initialised from the α = 0° solution (mapFields); stage 1 to 1500,
+  stage 2 (second order + SIMPLEC) to 8000
+- CL = 1.0656, CD = 0.01213 (average 6000–8000, fully steady)
+- Ladson measured at 10.10°, 10.12°, 10.18° → corrected to 10.00° using his
+  local slopes (dCL/dα ≈ 0.10/deg, dCD/dα ≈ 0.0008/deg):
+  CL ≈ 1.063, CD ≈ 0.0117
+- CL +0.2%, CD +3.7% vs Ladson
+- y⁺ on airfoil: min 0.05, max 1.63, average 0.56
+  (max > 1 near the LE suction peak, as expected at 10°; still acceptable for SST,
+  to be checked in the mesh study)
