@@ -53,3 +53,16 @@ with experimental data
 - Mesh sizing ([scripts/yplus.py](scripts/yplus.py)): target y⁺ ≈ 1 (wall-resolved k-ω SST)
   → first cell ≈ 4.5×10⁻⁶ m, BL thickness ≈ 0.016 m, ~46 layers at growth 1.15
   (flat-plate estimates, to be checked with yPlus after first run)
+
+- Mesh ([scripts/mesh_naca0012.py](scripts/mesh_naca0012.py)), gmsh 4.14:
+  - Hybrid mesh: quad inflation layers at the wall, triangles elsewhere
+  - Far field: circle, R = 100 chords
+  - Airfoil: 150 points per surface, clustered at LE and TE
+  - Boundary layer: 46 layers, first cell 4.46×10⁻⁶ m, growth 1.15
+  - One cell thick in z (OpenFOAM 2D), front/back to be set as `empty`
+  - Result: 13,674 hex (BL) + 21,966 prisms ≈ 35,600 cells
+  - Check: hex count ≈ 300 surface points × 46 layers ✓
+  - Note: 1 trihedron at the TE fan, may need fixing for OpenFOAM
+
+![Mesh overview](scripts/naca0012_mesh_overview.png)
+![Leading edge layers](scripts/naca0012_mesh_LE.png)
