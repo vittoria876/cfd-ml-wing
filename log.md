@@ -209,3 +209,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   cell centre shifts sideways more than the cell height → up to 84°
 - Fix: constant first cell height along the wake (h_out = first_cell),
   so wake cells are perfect rectangles
+
+- Final mesh (constant wall-normal first cell along the wake):
+  60,000 hex cells, worst neighbour size ratio 0.77, non-orthogonality
+  max 65° / avg 4°, skewness 0.18; only failed check = aspect ratio
+  (max ~2×10⁶, flat rectangular wake cells, expected)
+- Old α = 0° result kept in cases/naca0012_a0_oldmesh for comparison
+- Rerunning α = 0° and α = 10° in parallel on the new mesh (stage 1 to 2000)
