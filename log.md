@@ -100,3 +100,20 @@ with experimental data
 
 **Lesson learned:** for 2D structured meshes in OpenFOAM, blockMesh is more robust
 than gmsh + gmshToFoam, because there's no conversion step to break
+
+### Case setup ([scripts/setup_case.py](scripts/setup_case.py))
+- One script writes a complete case for any angle of attack:
+  `python3 setup_case.py --alpha <deg>` → `cases/naca0012_a<deg>/`
+- Solver: simpleFoam (steady, incompressible), k-ω SST, second-order schemes
+  (linearUpwind for U, k, ω)
+- Freestream: U∞ = 52 m/s at angle α, ν = 8.67×10⁻⁶ m²/s
+- Turbulence farfield (NASA TMR SST recommendation, a∞ = U∞/M = 347 m/s):
+  k∞ = 9×10⁻⁹ a∞² ≈ 1.08×10⁻³ m²/s², ω∞ = 10⁻⁶ a∞²/ν ≈ 1.39×10⁴ 1/s
+  → νt/ν ≈ 0.009
+- Boundary conditions:
+  - airfoil: noSlip, k = 10⁻¹⁰, omegaWallFunction, nutLowReWallFunction (y⁺ ≈ 1)
+  - farfield: freestreamVelocity / freestreamPressure, inletOutlet for k and ω
+  - frontAndBack: empty (2D)
+- Outputs: CL/CD every iteration (forceCoeffs, Aref = 1 m², lRef = 1 m),
+  y⁺ on the wall, residuals
+- First run: α = 0° (sanity check: CL must be ≈ 0)
