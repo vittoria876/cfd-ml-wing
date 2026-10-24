@@ -50,6 +50,10 @@
   converged neighbouring angle (`mapFields`) avoids violent start-up transients.
   Near stall, multiple steady states can exist: approach high angles from below,
   like the experiment
+- With `runTimeModifiable true`, OpenFOAM re-reads settings files during a run:
+  changing endTime/schemes while a run is still going changes that run.
+  Never start the next stage until the previous one is confirmed Done
+  (check `jobs`), or chain the stages in one command with `&&`
 
 **Validation**
 - Compare against the right data: tripped experiments (Ladson) for fully
