@@ -49,3 +49,7 @@ with experimental data
 - Coordinates: [scripts/naca0012_tmr.dat](scripts/naca0012_tmr.dat)
 
 ![NACA 0012 geometry](scripts/naca0012_tmr.png)
+
+- Mesh sizing ([scripts/yplus.py](scripts/yplus.py)): target y⁺ ≈ 1 (wall-resolved k-ω SST)
+  → first cell ≈ 4.5×10⁻⁶ m, BL thickness ≈ 0.016 m, ~46 layers at growth 1.15
+  (flat-plate estimates, to be checked with yPlus after first run)
