@@ -263,6 +263,17 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   boundary layer close to separation); to be checked against NASA's SST results
   from other codes and in the mesh independence study
 
+### Setup used for the validation results (α = 0°, 10°, 15°)
+- Mesh: [scripts/make_cmesh_naca0012.py](scripts/make_cmesh_naca0012.py)
+  (single-block C-grid, final version with constant first cell along the wake)
+  - 150 cells per surface, 100 along the wake, 120 wall-normal → 60,000 cells
+  - First cell 4.46×10⁻⁶ m (wall and wake cut), 1 mm along the surface at LE/TE
+  - Far field: R = 100c semicircle around the TE, wake 100c
+- Case setup: [scripts/setup_case.py](scripts/setup_case.py)
+  (k-ω SST, NASA TMR farfield turbulence, two-stage run: first order → second order + SIMPLEC)
+- Initialisation: 0° from uniform flow; 10° from 0°; 15° from 10° (mapFields)
+- Software: OpenFOAM v2512, ParaView 6.2.0
+
 ### Summary of force validation
 | α | CL (CFD) | CL (Ladson) | ΔCL | CD (CFD) | CD (Ladson) | ΔCD |
 |---|---|---|---|---|---|---|
