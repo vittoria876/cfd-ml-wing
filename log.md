@@ -157,3 +157,11 @@ than gmsh + gmshToFoam, because there's no conversion step to break
   α ≈ 15°: CL = 1.513–1.528, CD = 0.0179–0.0190
   Stall between 17° and 18° (CL drops, CD jumps to ~0.19)
 - α = 0° at iteration 4500: CD = 0.0086 (+6% vs Ladson, still converging), CL ≈ 0
+
+### Result α = 0°
+- Stage 2 run to 8000: forces stable, p residual plateaued at ~2.4×10⁻³
+  (small persistent unsteadiness, likely in the wake) → forces averaged
+  over iterations 6000–8000
+- CD = 0.00844 ± 0.00006 (CFD) vs 0.00808 (Ladson, mean of 5) → +4.5%
+- CL = 0.0026 (CFD) vs ≈ −0.01 (Ladson, experimental offset)
+- y⁺ on airfoil: min 0.08, max 0.63, average 0.43 ✓ (target ≤ 1)
