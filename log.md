@@ -110,13 +110,6 @@ than gmsh + gmshToFoam, because there's no conversion step to break
 - Turbulence farfield (NASA TMR SST recommendation, a∞ = U∞/M = 347 m/s):
   k∞ = 9×10⁻⁹ a∞² ≈ 1.08×10⁻³ m²/s², ω∞ = 10⁻⁶ a∞²/ν ≈ 1.39×10⁴ 1/s
   → νt/ν ≈ 0.009
-
-- First run (α = 0°) diverged after ~25 iterations: violent start (CD jumped
-  2.4 → −8.5 in 3 iterations), then k and ω went negative ("bounding"),
-  eddy viscosity exploded, floating point crash in the pressure solver
-- Fix: two-stage run. Stage 1 (0–1500): first-order upwind, relaxation
-  p 0.3 / U 0.5 / k,ω 0.5 for stability. Stage 2 (1500–6000): second-order
-  linearUpwind for accuracy, continuing from stage 1
 - Boundary conditions:
   - airfoil: noSlip, k = 10⁻¹⁰, omegaWallFunction, nutLowReWallFunction (y⁺ ≈ 1)
   - farfield: freestreamVelocity / freestreamPressure, inletOutlet for k and ω
@@ -124,3 +117,10 @@ than gmsh + gmshToFoam, because there's no conversion step to break
 - Outputs: CL/CD every iteration (forceCoeffs, Aref = 1 m², lRef = 1 m),
   y⁺ on the wall, residuals
 - First run: α = 0° (sanity check: CL must be ≈ 0)
+
+- First run (α = 0°) diverged after ~25 iterations: violent start (CD jumped
+  2.4 → −8.5 in 3 iterations), then k and ω went negative ("bounding"),
+  eddy viscosity exploded, floating point crash in the pressure solver
+- Fix: two-stage run. Stage 1 (0–1500): first-order upwind, relaxation
+  p 0.3 / U 0.5 / k,ω 0.5 for stability. Stage 2 (1500–6000): second-order
+  linearUpwind for accuracy, continuing from stage 1
