@@ -187,3 +187,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
     along the wake cut at the outlet
   - Built-in check: positive cell areas + worst neighbour size ratio
 - α = 0° to be rerun on the new mesh (old result CD = 0.00844 as a sanity check)
+
+- First version refused to write: 192 inverted cells. Cause: grid lines started
+  along the surface normal everywhere; near the TE the normals tilt ~7° backward
+  while the wake lines are vertical, so lines 1 mm apart crossed within ~2 cm.
+  Fix: straight grid lines near the TE (surface is almost flat there), wall-normal
+  start blended in from 0.1 to 0.4 chords ahead of the TE
+- The built-in check worked as intended: the bad mesh was never written
