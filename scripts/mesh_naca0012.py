@@ -52,7 +52,7 @@ gmsh.model.mesh.field.setNumber(bl, "Size", first_cell)
 gmsh.model.mesh.field.setNumber(bl, "Ratio", growth)
 gmsh.model.mesh.field.setNumber(bl, "Thickness", bl_thick)
 gmsh.model.mesh.field.setNumber(bl, "Quads", 1)
-gmsh.model.mesh.field.setNumbers(bl, "FanPointsList", [te])
+#gmsh.model.mesh.field.setNumbers(bl, "FanPointsList", [te])
 gmsh.model.mesh.field.setAsBoundaryLayer(bl)
 
 # ---- Cell size growing away from the airfoil ----
