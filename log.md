@@ -137,3 +137,9 @@ than gmsh + gmshToFoam, because there's no conversion step to break
   50 + 100 surface cells so sizes match at the split
 - Lesson: check cell-size ratios between neighbors across the whole domain,
   not just near the airfoil
+
+- Stage 1 at 1500 iterations was not converged, not wrong: CD and CL
+  moving steadily toward physical values (CD −51 → −0.42, CL +33 → −2.1),
+  p residual still 2×10⁻³. Slow decay of the artificial circulation from the
+  start-up transient in the large domain (p relaxation 0.3)
+- Continued stage 1 to 4000 iterations
