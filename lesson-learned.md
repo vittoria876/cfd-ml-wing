@@ -75,3 +75,8 @@
 - A compromised coarse level (high y⁺, skewed cells) breaks Richardson
   extrapolation; ensure all levels have comparable quality, or use the
   medium–fine difference as the uncertainty
+- Pressure distributions converge with the mesh faster than drag: Cp was
+  identical on the medium and fine meshes while drag still changed ~4%
+- Where two independent CFD codes agree with each other but not with the
+  experiment, look at the experiment's conditions first (Reynolds number,
+  data quality)
