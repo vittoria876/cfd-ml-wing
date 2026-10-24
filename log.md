@@ -67,22 +67,36 @@ with experimental data
 ![Mesh overview](scripts/naca0012_mesh_overview.png)
 ![Leading edge layers](scripts/naca0012_mesh_LE.png)
 
-- gmshToFoam aborted ("Are patches in incremental order?"): the TE fan created
-  a trihedron cell, which OpenFOAM doesn't support. Fix: removed FanPointsList
-  from the boundary layer field
-- gmshToFoam still failed without the TE fan: 67 internal faces unmatched
-  (non-conforming mesh, most likely at the sharp TE where the BL layers meet).
-  Decision: switch from hybrid BL mesh to a structured C-mesh (all hex),
-  same topology as the NASA reference grids
+### Mesh
 
-- C-mesh via gmsh + gmshToFoam also failed: gmsh produced inverted and collapsed
-  cells in the very thin wake/outlet cells, which gmshToFoam couldn't repair.
-  Decision: build the C-mesh directly with OpenFOAM's blockMesh
-  ([scripts/make_blockmesh_naca0012.py](scripts/make_blockmesh_naca0012.py)),
-  6 blocks (surfaces split at x ≈ 0.3), 60,000 hex cells, no conversion step
-  
-- checkMesh: 60,000 hex, 1 region, all topology checks OK, no negative volumes
-  - Max non-orthogonality 68° (avg 14.7°), max skewness 0.18
-  - Only failed check: high aspect ratio (max ~2×10⁶, 7,184 cells),
-    expected for a wall-resolved mesh; worst cells far downstream on the wake cut
-  - Cell sizes as designed: first wall cell 4.4×10⁻⁶ m, 1 mm along surface at LE/TE
+**Attempt 1: hybrid mesh with gmsh** ([scripts/mesh_naca0012.py](scripts/mesh_naca0012.py))
+- Quad inflation layers at the wall (46 layers, first cell 4.46×10⁻⁶ m, growth 1.15),
+  triangles elsewhere, far field R = 100c
+- gmshToFoam failed: the TE fan created a trihedron cell (unsupported in OpenFOAM);
+  without the fan, 67 internal faces were unmatched (non-conforming mesh at the sharp TE)
+
+**Attempt 2: structured C-mesh with gmsh** ([scripts/mesh_naca0012_cmesh.py](scripts/mesh_naca0012_cmesh.py))
+- 4 transfinite blocks, all quads
+- gmshToFoam failed again: gmsh produced inverted and collapsed cells in the very thin
+  wake/outlet cells, which gmshToFoam couldn't repair
+
+**Final: structured C-mesh with blockMesh** ([scripts/make_blockmesh_naca0012.py](scripts/make_blockmesh_naca0012.py))
+- Built directly in OpenFOAM, no conversion step
+- 6 blocks (each surface split at x ≈ 0.3), far field: semicircle R = 100c around the TE,
+  wake 100c long
+- Cells: 60 (LE→split) + 90 (split→TE) per surface, 120 wall-normal, 100 along the wake
+  → 60,000 hex
+- Spacing: first wall cell 4.4×10⁻⁶ m (y⁺ ≈ 1 target), 1 mm along the surface at LE and TE
+- Patches set directly: airfoil (wall), farfield (patch), frontAndBack (empty)
+
+**checkMesh**
+- 60,000 hex, 1 region, all topology checks OK, no negative volumes
+- Max non-orthogonality 68° (avg 14.7°), max skewness 0.18
+- Only failed check: high aspect ratio (max ~2×10⁶, 7,184 cells), expected for a
+  wall-resolved mesh; worst cells far downstream along the wake cut
+
+![C-mesh overview](scripts/naca0012_cmesh_overview.png)
+![Leading edge close-up](scripts/naca0012_cmesh_LE.png)
+
+**Lesson learned:** for 2D structured meshes in OpenFOAM, blockMesh is more robust
+than gmsh + gmshToFoam, because there's no conversion step to break
