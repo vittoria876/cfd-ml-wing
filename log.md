@@ -201,3 +201,11 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   - checkMesh: non-orthogonality max 84°, avg 8°; 450 faces > 70°
     → locating them before running
   - Max aspect ratio ~10⁵ (5220 cells above the threshold)
+
+- Threshold filter (nonOrthoAngle > 70°) located the 450 bad faces: 502 cells
+  along the wake cut, x ≈ 8–77, within 4 mm of the cut
+- Cause: first cell height growing along the wake (4.46 µm → 5 mm) makes the
+  extremely flat wake cells slightly wedge-shaped; in cells that flat, the
+  cell centre shifts sideways more than the cell height → up to 84°
+- Fix: constant first cell height along the wake (h_out = first_cell),
+  so wake cells are perfect rectangles
