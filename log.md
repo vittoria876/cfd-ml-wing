@@ -187,21 +187,18 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
     along the wake cut at the outlet
   - Built-in check: positive cell areas + worst neighbour size ratio
 - α = 0° to be rerun on the new mesh (old result CD = 0.00844 as a sanity check)
-
 - First version refused to write: 192 inverted cells. Cause: grid lines started
   along the surface normal everywhere; near the TE the normals tilt ~7° backward
   while the wake lines are vertical, so lines 1 mm apart crossed within ~2 cm.
   Fix: straight grid lines near the TE (surface is almost flat there), wall-normal
   start blended in from 0.1 to 0.4 chords ahead of the TE
 - The built-in check worked as intended: the bad mesh was never written
-
 - Second version written: 60,000 cells, all areas positive
   - Worst neighbour size ratio 0.50 (old mesh: 0.04), located in the far wake
     near the outlet → size jumps solved
   - checkMesh: non-orthogonality max 84°, avg 8°; 450 faces > 70°
     → locating them before running
   - Max aspect ratio ~10⁵ (5220 cells above the threshold)
-
 - Threshold filter (nonOrthoAngle > 70°) located the 450 bad faces: 502 cells
   along the wake cut, x ≈ 8–77, within 4 mm of the cut
 - Cause: first cell height growing along the wake (4.46 µm → 5 mm) makes the
@@ -209,21 +206,18 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   cell centre shifts sideways more than the cell height → up to 84°
 - Fix: constant first cell height along the wake (h_out = first_cell),
   so wake cells are perfect rectangles
-
 - Final mesh (constant wall-normal first cell along the wake):
   60,000 hex cells, worst neighbour size ratio 0.77, non-orthogonality
   max 65° / avg 4°, skewness 0.18; only failed check = aspect ratio
   (max ~2×10⁶, flat rectangular wake cells, expected)
 - Old α = 0° result kept in cases/naca0012_a0_oldmesh for comparison
 - Rerunning α = 0° and α = 10° in parallel on the new mesh (stage 1 to 2000)
-
 - α = 10° on the new mesh: stable (no crash; on the old mesh it diverged in 60 iterations)
 - Stage 1 to 2000: decaying oscillation from the start-up transient
   (CL −2600 at iteration 100 → swings of ±10 by 2000), continuity errors ~5×10⁻⁵
   → continuing stage 1 to 4000
 - α = 0° on the new mesh: CD = 0.0124, CL = 0.036 at end of stage 1 (2000);
   much faster than on the old mesh (CD = −0.42 at 1500) → stage 2 started
-
 - α = 0° stage 2 on the new mesh: CD = 0.00793 at iteration 4200
   (−1.8% vs Ladson 0.00808; old mesh gave +4.5%), still converging
 - α = 10° stage 1 from uniform flow did not settle (CL swinging ±10 at 2000,
@@ -231,3 +225,13 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 - New start for α = 10°: initialised from the α = 0° solution with
   `mapFields ../naca0012_a0 -consistent -sourceTime latestTime`
   (developed boundary layer and wake instead of a uniform field)
+
+### Result α = 0° (single-block C-grid)
+- Stage 1 (first order) to 2000, stage 2 (second order + SIMPLEC) to 8000
+- CD = 0.00787 ± 0.00001 (average 6000–8000) vs 0.00808 (Ladson) → −2.6%
+- CL = −0.00001 (≈ 0, as expected)
+- y⁺ on airfoil: min 0.17, max 0.73, average 0.51 ✓
+- Comparison with old 6-block mesh: CD 0.00844 ± 0.00006 (+4.5%) → new mesh
+  is closer to experiment and 6× steadier (the old wobble was mesh-related)
+- CD differs by ~7% between two meshes of similar size → mesh independence
+  study needed to find the mesh-converged value
