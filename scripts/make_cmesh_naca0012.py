@@ -1,20 +1,29 @@
+import argparse
 import shutil
 import numpy as np
 from pathlib import Path
 
-# ---- Parameters ----
-R      = 100.0      # far field: semicircle radius around the TE and half-height [chords]
-L_wake = 100.0      # wake length behind the TE [chords]
-N_surf = 150        # cells along each surface (upper and lower), TE -> LE (even number)
-N_wake = 100        # cells along the wake
-N_norm = 120        # cells from the wall / wake cut to the far field
-first_cell = 4.46e-6    # wall-normal first cell [m], from yplus.py
-h_surf = 1e-3       # cell length along the surface at LE and TE [m]
-h_wake = 1e-3       # first wake cell length behind the TE [m]
-h_out  = 4.46e-6    # first cell above the wake cut at the outlet [m] (= first_cell: keeps wake cells rectangular)
-blend  = 1.0        # distance over which grid lines turn from wall-normal to straight [m]
-mesh_dir = Path("../cases/naca0012/constant/polyMesh")
+# ---- Refinement level (1 = validated medium mesh) ----
+ap = argparse.ArgumentParser(description="Single-block C-grid for the NACA 0012")
+ap.add_argument("--refine", type=float, default=1.0,
+                help="0.5 = coarse, 1 = medium, 2 = fine (scales cell counts and sizes)")
+ap.add_argument("--case", default="../cases/naca0012",
+                help="case folder to write the mesh into")
+args = ap.parse_args()
+f_r = args.refine
 
+# ---- Parameters (medium values, scaled by the refinement factor) ----
+R      = 100.0                  # far field: semicircle radius and half-height [chords]
+L_wake = 100.0                  # wake length behind the TE [chords]
+N_surf = 2 * round(75 * f_r)    # cells along each surface (kept even)
+N_wake = round(100 * f_r)       # cells along the wake
+N_norm = round(120 * f_r)       # cells from the wall / wake cut to the far field
+first_cell = 4.46e-6 / f_r      # wall-normal first cell [m]
+h_surf = 1e-3 / f_r             # cell length along the surface at LE and TE [m]
+h_wake = 1e-3 / f_r             # first wake cell length behind the TE [m]
+h_out  = first_cell             # constant first cell along the wake (rectangular cells)
+blend  = 1.0                    # distance over which grid lines turn from wall-normal to straight [m]
+mesh_dir = Path(args.case) / "constant" / "polyMesh"
 def growth_ratio(L, h, n):
     """Ratio r so that n cells, starting at size h, add up to length L."""
     lo, hi = 1.0 + 1e-12, 2.0
