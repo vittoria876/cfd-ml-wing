@@ -281,3 +281,8 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 | 0° | 0.0000 | ≈ 0 | – | 0.00787 | 0.00808 | −2.6% |
 | 10° | 1.0656 | 1.063 | +0.2% | 0.01213 | 0.0117 | +3.7% |
 | 15° | 1.4972 | 1.500 | −0.2% | 0.02110 | 0.0179 | +18% |
+
+- Freestream turbulence values confirmed against NASA's CFL3D SST reference
+  setup: k/a∞² = 9×10⁻⁹, ω·μ∞/(ρ∞·a∞²) = 10⁻⁶ (same as setup_case.py)
+- Note: NASA's lifting results use a point-vortex farfield correction and
+  ~500c grids; this setup uses a 100c farfield without correction
