@@ -66,3 +66,12 @@
   SST model itself
 - Account for compressibility when comparing an incompressible solver with
   compressible reference results, even at low Mach (≈1% in lift at M = 0.15)
+- Good agreement with experiment can hide cancelling errors: the medium mesh
+  matched Ladson's drag better than the fine mesh, because its discretisation
+  error partly offset the turbulence model's error. A mesh study is what
+  reveals this
+- Lift converges with mesh refinement much faster than drag; drag depends on
+  near-wall gradients and needs the finer mesh
+- A compromised coarse level (high y⁺, skewed cells) breaks Richardson
+  extrapolation; ensure all levels have comparable quality, or use the
+  medium–fine difference as the uncertainty
