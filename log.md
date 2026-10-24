@@ -374,3 +374,23 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   CD +8% (10°), +23% (15°) vs experiment, consistent with NASA's codes
 - Decision: medium mesh for the ML dataset (lift ±0.5%, drag ±5%,
   1/4 the cost of fine); surrogate accuracy limited accordingly
+
+### Cp distributions (scripts: [extract_cp.py](scripts/extract_cp.py),
+[plot_cp.py](scripts/plot_cp.py))
+- Cp from the wall-adjacent cells, Cp = p / (½U∞²), compared with
+  Gregory & O'Reilly (exp., upper surface, Re = 2.88M) and CFL3D SST (NASA)
+- Medium and fine meshes indistinguishable at all angles → Cp mesh-independent
+- Results on top of CFL3D on both surfaces, at all angles
+- Very good agreement with experiment, including the suction peaks
+  (Cp ≈ −5.5 at 10°, ≈ −10.5 at 15°)
+- Small differences: suction peak slightly below CFL3D at 10°/15° (consistent
+  with ~1% compressibility effect); at 0° experiment shows slightly stronger
+  mid-chord suction than both CFD codes (lower Re, digitized data); TE Cp at 0°
+  0.25 vs 0.17 (NASA notes high numerical error near the TE)
+
+![Cp comparison](results/cp_all.png)
+
+### Validation complete
+- Forces (3 angles) vs experiment and NASA SST codes, mesh independence study,
+  y⁺ verified, Cp distributions → setup validated
+- Medium mesh chosen for the dataset: lift ±0.5%, drag ±5% (vs fine mesh)
