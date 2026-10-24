@@ -74,3 +74,9 @@ with experimental data
   (non-conforming mesh, most likely at the sharp TE where the BL layers meet).
   Decision: switch from hybrid BL mesh to a structured C-mesh (all hex),
   same topology as the NASA reference grids
+
+  - C-mesh via gmsh + gmshToFoam also failed: gmsh produced inverted and collapsed
+  cells in the very thin wake/outlet cells, which gmshToFoam couldn't repair.
+  Decision: build the C-mesh directly with OpenFOAM's blockMesh
+  ([scripts/make_blockmesh_naca0012.py](scripts/make_blockmesh_naca0012.py)),
+  6 blocks (surfaces split at x ≈ 0.3), 60,000 hex cells, no conversion step
