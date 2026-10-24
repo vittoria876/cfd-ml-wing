@@ -334,3 +334,11 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   square of the medium ones (82° → 65° → 31° with refinement)
 - Accepted: 30 of 15,000 cells, in near-uniform flow; run and check convergence
 - Coarse runs started (initialised from the medium solutions)
+- Coarse α = 15°: stage 2 was launched while stage 1 was still running →
+  two simpleFoam processes in the same case (stage 1 picked up the new
+  settings via runTimeModifiable and ran to 6000). Result discarded,
+  rerun with both stages chained (`stage1 && switch && stage2`)
+- Coarse results α = 0°, 10° (average 4000–6000):
+  CD = 0.00800, CL ≈ 0 | CD = 0.01123, CL = 1.0693
+- Coarse y⁺ max: 1.43 (0°), 3.32 (10°), 4.46 (15°) → about 2× medium,
+  close to the sublayer edge (~5) at 15°
