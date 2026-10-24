@@ -223,3 +223,11 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
   → continuing stage 1 to 4000
 - α = 0° on the new mesh: CD = 0.0124, CL = 0.036 at end of stage 1 (2000);
   much faster than on the old mesh (CD = −0.42 at 1500) → stage 2 started
+
+- α = 0° stage 2 on the new mesh: CD = 0.00793 at iteration 4200
+  (−1.8% vs Ladson 0.00808; old mesh gave +4.5%), still converging
+- α = 10° stage 1 from uniform flow did not settle (CL swinging ±10 at 2000,
+  +40 at 4000) → kept as naca0012_a10_try1
+- New start for α = 10°: initialised from the α = 0° solution with
+  `mapFields ../naca0012_a0 -consistent -sourceTime latestTime`
+  (developed boundary layer and wake instead of a uniform field)
