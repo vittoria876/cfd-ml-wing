@@ -327,3 +327,10 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
     → coarse mesh to be checked (likely where grid lines turn from
     wall-normal to straight; same turn over fewer cells = larger angle)
 - Fine runs (α = 0°, 10°, 15°) started, initialised from the medium solutions
+- Coarse mesh: the 30 cells > 70° are in a thin band just ahead of the TE
+  (x = 0.975–1), reaching the far field (y = ±100): skinny far-field columns
+  (~2 mm wide, tens of m tall) where small misalignments between neighbouring
+  grid lines give large angles. Worse on coarse because growth ratios are ~the
+  square of the medium ones (82° → 65° → 31° with refinement)
+- Accepted: 30 of 15,000 cells, in near-uniform flow; run and check convergence
+- Coarse runs started (initialised from the medium solutions)
