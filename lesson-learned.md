@@ -19,6 +19,18 @@
   far field, not just near the airfoil
 - Size the first cell from a y⁺ estimate (flat-plate correlation), then verify
   with the yPlus utility after the run
+- Visualise mesh quality fields before any run:
+  `checkMesh -writeFields '(cellVolumeRatio nonOrthoAngle skewness)'`, then
+  colour by cellVolumeRatio in ParaView (1 = equal neighbours). It would have
+  caught both of my block-layout mistakes before any simulation
+- A mesh that converges at one angle of attack can still fail at another:
+  inclined flow crosses the grid differently (α = 0° converged, α = 10° diverged
+  on the same mesh)
+- In multi-block meshes, cell sizes can't be matched between a block that fans
+  out (around the LE) and a strip-like block (over the rear surface). For airfoil
+  C-grids, use a single structured block, which is what NASA's grids do
+- Building the mesh directly in the solver's own format removes conversion
+  problems entirely, and lets the script check quality before writing
 
 **Solver**
 - Difficult RANS cases need a two-stage run:
