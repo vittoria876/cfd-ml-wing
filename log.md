@@ -44,9 +44,5 @@ with experimental data
 - Check: at x = 1 the bracket sums to exactly 0, so the trailing edge is closed
 - NASA's own points file for this airfoil also saved in [references/](references/)
 
-- Airfoil definition: NASA TMR modified NACA 0012 (sharp trailing edge at x = 1):
-
-  $$y = \pm 0.594689181 \left[ 0.298222773\sqrt{x} - 0.127125232x - 0.357907906x^2 + 0.291984971x^3 - 0.105174606x^4 \right]$$
-
-- Check: at x = 1 the bracket sums to exactly 0, so the trailing edge is closed
-- NASA's own points file for this airfoil also saved in [references/](references/)
+- Geometry script `scripts/naca0012.py`: 399 points, cosine spacing.
+  Check: max thickness 0.1190 at x = 0.297 ✓ (= 0.12 / 1.0089, NASA rescaling)
