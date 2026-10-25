@@ -478,3 +478,33 @@ CFD values: averaged over the last 1000 iterations. Full data:
 [results/sweep_sst.csv](results/sweep_sst.csv)*
 
 ![SST sweep](results/sweep_sst.png)
+
+### Drag split and separation near stall (SST) ([scripts/analyze_stall.py](scripts/analyze_stall.py))
+| α | CD | CD pressure | CD viscous | Pressure share | x_sep/c |
+|---|---|---|---|---|---|
+| 0° | 0.00786 | 0.00133 | 0.00653 | 17% | attached |
+| 4° | 0.00843 | 0.00197 | 0.00647 | 23% | attached |
+| 8° | 0.01040 | 0.00418 | 0.00623 | 40% | attached |
+| 10° | 0.01213 | 0.00611 | 0.00602 | 50% | attached |
+| 12° | 0.01471 | 0.00893 | 0.00579 | 61% | attached |
+| 14° | 0.01849 | 0.01301 | 0.00548 | 70% | attached |
+| 15° | 0.02110 | 0.01580 | 0.00530 | 75% | 0.997 |
+| 16° | 0.02450 | 0.01940 | 0.00510 | 79% | 0.964 |
+| 17° | 0.02923 | 0.02434 | 0.00489 | 83% | 0.892 |
+| 18° | 0.03617 | 0.03153 | 0.00464 | 87% | 0.788 |
+| 19° | 0.04723 | 0.04289 | 0.00434 | 91% | 0.651 |
+
+- Viscous drag nearly constant (slowly decreasing: thicker boundary layer under
+  adverse pressure gradient); pressure drag grows ~10× and dominates above 10°
+  → SST's drag error is in the pressure part (boundary layer displacement near the TE)
+- SST separation: attached up to 14°, trailing-edge separation from 15°, moving
+  forward gradually (x_sep/c = 0.65 at 19°) → gradual trailing-edge stall,
+  explains the smooth rounding of the lift curve
+- Upper-surface suction peak keeps growing up to 19° (Cp ≈ −14): no leading-edge
+  collapse, unlike the experiment's abrupt stall
+- The CD error grows from 10–11°, but SST shows no separation until 15°
+  → most of the error comes from the attached trailing-edge boundary layer being
+  too thick, not from separation. Candidate indicator: adverse pressure gradient
+  strength on the rear upper surface
+
+![Stall analysis SST](results/stall_sst.png)
