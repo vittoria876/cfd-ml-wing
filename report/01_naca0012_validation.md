@@ -34,7 +34,7 @@ $$y = \pm 0.594689181 \left[ 0.298222773\sqrt{x} - 0.127125232x - 0.357907906x^2
 
 | Source | Quantity | Conditions | Notes |
 |---|---|---|---|
-| Ladson [2] | CL, CD | Re = 6 × 10⁶, transition tripped | Three grit sizes; recommended by NASA for fully turbulent CFD |
+| Ladson [2] | CL, CD | Re = 6 × 10⁶, transition tripped | Langley Low-Turbulence Pressure Tunnel; three grit sizes; recommended by NASA for fully turbulent CFD |
 | Gregory & O'Reilly [3] | Cp (upper surface) | Re = 2.88 × 10⁶, tripped | Digitised from a photocopy, approximate |
 | NASA TMR SST results [1] | CL, CD, Cp | Same as this study | CFL3D, FUN3D and NTS on a 897 × 257 grid |
 
