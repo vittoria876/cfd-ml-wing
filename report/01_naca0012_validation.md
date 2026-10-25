@@ -249,7 +249,7 @@ All results can be regenerated from the scripts in this repository:
 
 Software: OpenFOAM v2512, ParaView 6.2.0, Python 3 (NumPy, Matplotlib). Mesh script version: commit `COMMIT`.
 
-The full development history, including failed attempts and their causes, is in the [project log](project-log.md), and the practical takeaways are summarised in [lessons learned](lessons-learned.md).
+The full development history, including failed attempts and their causes, is in the [project log](log.md), and the practical takeaways are summarised in [lessons learned](lessons-learned.md).
 
 ---
 
