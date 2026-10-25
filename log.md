@@ -508,3 +508,28 @@ CFD values: averaged over the last 1000 iterations. Full data:
   strength on the rear upper surface
 
 ![Stall analysis SST](results/stall_sst.png)
+- Separation location from the CFD only (reversed near-wall flow on the upper
+  surface); Ladson measured forces, not separation, so there is no experimental
+  comparison for the NACA 0012. SST predicts trailing-edge separation onset at
+  ~15–16° (first reversed cells at the TE at 15°, x_sep/c = 0.96 at 16°), moving
+  forward to x_sep/c = 0.65 at 19°. Measured separation locations will be
+  available for the NACA 4412 (Phase 1c)
+
+### Hypothesis: what drives the drag error?
+- Observation: the CD error vs Ladson rises from ~10–11°, but SST shows no
+  separation until ~15–16° → for most of the error range the flow is attached
+- Drag split: the growth is entirely in pressure drag (viscous drag nearly
+  constant) → the error comes from the boundary layer near the trailing edge
+  being too thick (displacement effect, reduced pressure recovery)
+- That thickening is driven by the adverse pressure gradient on the rear
+  upper surface (pressure rising from the suction peak back to the TE)
+- Hypothesis: the CD error correlates better with the strength of that adverse
+  pressure gradient than with α or CL/CL_max. If so, a correction based on it
+  has a better chance of transferring to other airfoils (NACA 4412, race car
+  wings), where the same α or CL/CL_max means a different flow
+- How to test:
+  - define an indicator from the CFD, e.g. the mean dCp/dx over the rear upper
+    surface (x/c ≈ 0.5–0.95), or the total pressure rise from the suction peak to the TE
+  - plot the CD error against it for SST, then for Spalart–Allmaras and SST with
+    transition: does the relation hold across models?
+  - repeat on the NACA 4412 (Phase 1c): does it hold for another geometry?
