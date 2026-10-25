@@ -546,3 +546,20 @@ CFD values: averaged over the last 1000 iterations. Full data:
   (Abbott & von Doenhoff), not with Ladson's tripped data
 - New script [setup_case_models.py](scripts/setup_case_models.py): same setup as
   setup_case.py (used for the validation, unchanged), plus `--model SST | SA | SSTLM`
+
+### NASA SA reference results (TMR, 7 codes: CFL3D, FUN3D, NTS, JOE, SUMB, TURNS, GGNS)
+| | NASA SA (mean) | Range | NASA SST (mean of 3) | Ladson |
+|---|---|---|---|---|
+| CL 10° | 1.0935 | 1.089–1.100 | 1.0794 | ≈ 1.063 |
+| CL 15° | 1.5518 | 1.545–1.564 | 1.5092 | ≈ 1.500 |
+| CD 0° | 0.00817 | 0.00812–0.00830 | 0.00809 | 0.00808 |
+| CD 10° | 0.01236 | 0.01225–0.01245 | 0.01247 | ≈ 0.0117 |
+| CD 15° | 0.02127 | 0.02073–0.02159 | 0.02227 | ≈ 0.0179 |
+
+- SA predicts more lift than SST (+1.3% at 10°, +2.8% at 15°), overpredicting
+  the experiment at 15° by ~3.5%; SST matches lift better
+- SA drag at 15° slightly lower than SST, but still ~19% above experiment
+- Expected for this setup (incompressible, medium mesh): CL ~1–1.5% below
+  NASA's, CD a few % below at high α
+- Downloaded n0012clcd_cfl3d_sa.dat, n0012cp_cfl3d_sa.dat, n0012cf_cfl3d_sa.dat
+  (and n0012cf_cfl3d_sst.dat) into references/
