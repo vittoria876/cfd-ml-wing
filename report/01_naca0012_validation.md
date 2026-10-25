@@ -255,9 +255,9 @@ The full development history, including failed attempts and their causes, is in 
 
 ## References
 
-[1] NASA Langley Research Center, Turbulence Modeling Resource, "2D NACA 0012 Airfoil Validation," https://turbmodels.larc.nasa.gov/naca0012_val.html.
+[1] NASA Langley Research Center, Turbulence Modeling Resource, "2D NACA 0012 Airfoil Validation," [https://tmbwg.github.io/turbmodels/naca0012_val.html](https://tmbwg.github.io/turbmodels/naca0012_val.html).
 
-[2] Ladson, C. L., "Effects of Independent Variation of Mach and Reynolds Numbers on the Low-Speed Aerodynamic Characteristics of the NACA 0012 Airfoil Section," NASA TM 4074, October 1988, https://ntrs.nasa.gov/citations/19880019495.
+[2] Ladson, C. L., "Effects of Independent Variation of Mach and Reynolds Numbers on the Low-Speed Aerodynamic Characteristics of the NACA 0012 Airfoil Section," NASA TM 4074, October 1988, [https://ntrs.nasa.gov/citations/19880019495](https://ntrs.nasa.gov/citations/19880019495).
 
 [3] Gregory, N., and O'Reilly, C. L., "Low-Speed Aerodynamic Characteristics of NACA 0012 Aerofoil Sections, including the Effects of Upper-Surface Roughness Simulating Hoar Frost," Aeronautical Research Council R&M 3726, January 1970.
 
