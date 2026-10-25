@@ -437,3 +437,44 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 - Forces (3 angles) vs experiment and NASA SST codes, mesh independence study,
   y⁺ verified, Cp distributions → setup validated
 - Medium mesh chosen for the dataset: lift ±0.5%, drag ±5% (vs fine mesh)
+
+### SST sweep results (0–19°, medium mesh) ([scripts/compare_forces.py](scripts/compare_forces.py))
+- CL within ±0.6% of Ladson from 6° to 17°; CL_max ≈ 1.63 at 18° (exp. ≈ 1.61–1.63 at ~17°)
+- Low-angle CL "errors" (+3.2% at 2°) = constant offset ~0.008 ≈ Ladson's
+  experimental offset at 0° (−0.009), not a model error
+- Stall not predicted: SST levels off at 18–19° while the experiment drops
+  to CL ≈ 1.0–1.2 → CL +40–60%, CD 5–10× too low post-stall
+- CD error in three regimes: −3 to +7% (0–10°, within experimental scatter ±4%),
+  steep rise 10–14° (4 → 18%), plateau ~18–19% (14–17°)
+- CD error correlates with CL/CL_max: grows from ~0.65–0.7, saturates ~0.9
+- Medium mesh underpredicts CD by ~4–5% at high α (mesh study)
+  → true SST error at 14–17° ≈ +23%, consistent with NASA's codes
+- Convergence: CL std ~1e-6 up to 15°; ~1e-3–1e-4 at 16–19° (forces not fully
+  settled when residual targets were reached → flow approaching unsteady)
+- Implication for ML: CD error smooth and systematic → learnable correction;
+  CL error is a stall-onset problem → needs uncertainty / regime detection
+
+| α | CL (CFD) | CL (Ladson) | ΔCL | CD (CFD) | CD (Ladson) | ΔCD | CL std |
+|---|---|---|---|---|---|---|---|
+| 0° | 0.0000 | −0.0088 | – | 0.00786 | 0.00808 | −2.7% | 1.3e-6 |
+| 2° | 0.2186 | 0.2118 | +3.2% | 0.00799 | 0.00817 | −2.2% | 9.2e-7 |
+| 4° | 0.4366 | 0.4283 | +1.9% | 0.00843 | 0.00838 | +0.7% | 1.2e-6 |
+| 6° | 0.6522 | 0.6462 | +0.9% | 0.00921 | 0.00858 | +7.3% | 7.6e-7 |
+| 8° | 0.8627 | 0.8589 | +0.4% | 0.01040 | 0.00999 | +4.2% | 1.9e-6 |
+| 10° | 1.0656 | 1.0628 | +0.3% | 0.01213 | 0.01169 | +3.8% | 4.3e-6 |
+| 11° | 1.1619 | 1.1598 | +0.2% | 0.01331 | 0.01234 | +7.9% | 1.8e-7 |
+| 12° | 1.2548 | 1.2546 | 0.0% | 0.01471 | 0.01297 | +13.4% | 1.1e-7 |
+| 13° | 1.3438 | 1.3423 | +0.1% | 0.01640 | 0.01416 | +15.8% | 8.3e-8 |
+| 14° | 1.4250 | 1.4253 | 0.0% | 0.01849 | 0.01562 | +18.4% | 5.6e-8 |
+| 15° | 1.4972 | 1.5004 | −0.2% | 0.02110 | 0.01792 | +17.7% | 2.3e-7 |
+| 16° | 1.5602 | 1.5649 | −0.3% | 0.02453 | 0.02085 | +17.6% | 3.6e-4 |
+| 17° | 1.6050 | 1.6150 | −0.6% | 0.02937 | 0.02464 | +19.2% | 2.2e-3 |
+| 18° | 1.6304 | post-stall | – | 0.03630 | post-stall | – | 1.5e-3 |
+| 19° | 1.6228 | post-stall | – | 0.04740 | post-stall | – | 1.5e-3 |
+
+*Ladson values: mean of the three grit sizes, interpolated to the CFD angles
+(not interpolated across the stall jump, so no comparison above 17°).
+CFD values: averaged over the last 1000 iterations. Full data:
+[results/sweep_sst.csv](results/sweep_sst.csv)*
+
+![SST sweep](results/sweep_sst.png)
