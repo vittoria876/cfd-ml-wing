@@ -1,0 +1,71 @@
+# Project Roadmap
+
+ML surrogate model for race car wing aerodynamics, from a validated CFD setup
+to an interactive tool for multi-element wings in ground effect.
+
+## Phase 0: Setup ✅
+- [x] WSL2 Ubuntu, OpenFOAM v2512, ParaView, gmsh, Python
+- [x] GitHub repository, project log, lessons learned
+- [x] First tutorial run (airFoil2D) with Bernoulli sanity check
+
+## Phase 1: CFD validation on the NACA 0012 ✅
+- [x] Test case and reference data (NASA TMR 2DN00, Ladson, Gregory & O'Reilly)
+- [x] Geometry script (TMR NACA 0012)
+- [x] First cell height estimate (y⁺ ≈ 1)
+- [x] Single-block C-grid mesh script (native OpenFOAM format)
+- [x] Case setup script (k-ω SST, two-stage solution strategy)
+- [x] Forces at α = 0°, 10°, 15° vs experiment
+- [x] Comparison with NASA SST reference codes
+- [x] Mesh independence study (coarse / medium / fine)
+- [x] Cp distributions vs experiment and CFL3D
+- [x] Validation report ([report](report/))
+
+## Phase 1b: Stall behaviour on the NACA 0012
+- [ ] Extend the angle sweep to ~16–20°
+- [ ] Compare CL_max and lift drop with Ladson
+- [ ] Check convergence behaviour near stall (steady vs unsteady)
+- [ ] Decide on the approach for near-stall data (transition model, URANS, multi-fidelity)
+- [ ] Document the limits of RANS/SST at stall
+
+## Phase 2: Inverted wing in ground effect
+- [ ] Select reference experiment (Zerihan & Zhang, single element)
+- [ ] Adapt geometry and mesh script (inverted airfoil, ground plane, ride height)
+- [ ] Moving ground boundary condition
+- [ ] Validate downforce and Cp at several ride heights
+- [ ] Check Reynolds number effects (race car wings: Re ≈ 10⁶ or lower)
+- [ ] Validation report
+
+## Phase 3: Automated dataset (single element)
+- [ ] Geometry parametrisation (camber, thickness, angle, ride height)
+- [ ] Fully automated pipeline: parameters → mesh → run → CL, CD, Cp
+- [ ] Automatic convergence and quality checks for every run
+- [ ] Sampling strategy (Latin Hypercube + denser near stall)
+- [ ] Generate the first dataset
+
+## Phase 4: First ML surrogate
+- [ ] Baseline model for CL and CD
+- [ ] Cp prediction along the surface
+- [ ] Uncertainty estimation (Gaussian process or ensemble)
+- [ ] Active learning loop: new CFD runs where the model is most uncertain
+- [ ] Accuracy assessment vs held-out CFD cases
+- [ ] Report
+
+## Phase 5: Multi-element wing (main plane + flap)
+- [ ] Validate a two-element configuration in ground effect (Zerihan & Zhang)
+- [ ] Mesh approach for multiple elements
+- [ ] Parametrisation (gap, overlap, flap angle, element shapes)
+- [ ] Multi-element dataset
+- [ ] Extend the ML model to multi-element wings
+- [ ] Report
+
+## Phase 6: Near-stall accuracy
+- [ ] Higher-fidelity data near stall (selected cases)
+- [ ] Multi-fidelity model (many RANS + few high-fidelity points)
+- [ ] Assess stall prediction (CL_max, angle of stall) against reference data
+
+## Phase 7: Tool
+- [ ] Python package with a clean API: `predict(geometry, alpha, ride_height)`
+- [ ] Optimisation example (e.g. maximum downforce at a drag limit)
+- [ ] Streamlit web app: sliders, wing drawing, Cp plot, forces
+- [ ] Show the valid range and uncertainty; warn outside the training data
+- [ ] Final summary report and README
