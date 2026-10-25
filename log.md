@@ -390,6 +390,49 @@ Takeaways from this phase: see [lessons-learned.md](lessons-learned.md)
 
 ![Cp comparison](results/cp_all.png)
 
+#### How to read the Cp plots
+- **Axes:** x/c = position along the chord (0 = leading edge, 1 = trailing edge);
+  Cp = (p − p∞) / (½ρU∞²)
+  - Cp = 1: stagnation point (flow at rest, maximum pressure)
+  - Cp = 0: freestream pressure
+  - Cp < 0: suction (flow faster than freestream, Bernoulli)
+- **Vertical axis inverted** (standard convention): suction plotted upwards,
+  so the upper surface curve is on top
+- **Lift = area enclosed between the upper and lower surface curves**
+
+#### α = 0°
+- Stagnation point (Cp = 1) exactly at the leading edge
+- Flow accelerates around the nose → minimum Cp ≈ −0.4 at x/c ≈ 0.1,
+  then gradual pressure recovery toward the trailing edge
+- Upper and lower surfaces identical (curves overlap) → no lift (CL ≈ 0)
+
+#### α = 10° and 15°
+- Upper surface: strong suction peak at the leading edge
+  (Cp ≈ −5.5 at 10°, ≈ −10.5 at 15° → local speed ≈ 2.5–3.4 × U∞),
+  then pressure recovery toward the trailing edge
+- Lower surface: stagnation point moves slightly behind the leading edge
+  onto the lower side; mostly small positive Cp
+- Both curves meet at the trailing edge (Kutta condition)
+- Most of the lift comes from the first 20–30% of the chord, where the
+  curves are furthest apart; the enclosed area grows from 10° to 15°,
+  consistent with CL 1.07 → 1.50
+- At 15° the pressure recovery after the suction peak is much steeper
+  (adverse pressure gradient): the upper-surface boundary layer slows and
+  thickens, approaching separation → close to stall (~17° in Ladson's data),
+  and the hardest case for drag prediction
+
+#### What the comparison shows
+- Medium and fine meshes indistinguishable → Cp mesh-independent
+- Results lie on CFL3D (NASA) on both surfaces and on the experiment
+  (upper surface only) → setup reproduces both
+- Relevance for the project: a race car wing is the same flow inverted,
+  with the suction side facing the ground (downforce). In ground effect the
+  suction peak becomes stronger, as the ground accelerates the flow under the wing
+
+![Cp α = 0°](results/cp_alpha0.png)
+![Cp α = 10°](results/cp_alpha10.png)
+![Cp α = 15°](results/cp_alpha15.png)
+
 ### Validation complete
 - Forces (3 angles) vs experiment and NASA SST codes, mesh independence study,
   y⁺ verified, Cp distributions → setup validated
