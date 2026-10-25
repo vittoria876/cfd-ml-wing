@@ -21,15 +21,20 @@ to an interactive tool for multi-element wings in ground effect.
 - [x] Validation report ([report](report/))
 
 ## Phase 1b: Turbulence model error study up to stall (NACA 0012)
-- [ ] Angle sweep 0–19° (steps of 1–2°), each angle initialised from the previous one
-- [ ] Turbulence models: k-ω SST, Spalart–Allmaras, k-ω SST with transition (kOmegaSSTLM)
-- [ ] For each run: CL, CD, Cp, convergence behaviour
-- [ ] Error vs Ladson as a function of α for each model
+- [x] Angle sweep 0–19° (steps of 1–2°), each angle initialised from the previous one
+      ([run_sweep.sh](scripts/run_sweep.sh))
+- [x] Comparison script: CL, CD and error vs Ladson ([compare_forces.py](scripts/compare_forces.py))
+- Turbulence models:
+  - [x] k-ω SST: CL, CD, convergence behaviour, error vs Ladson
+  - [ ] Spalart–Allmaras
+  - [ ] k-ω SST with transition (kOmegaSSTLM)
+- [x] Compare CL_max and the angle of stall with the experiment (SST)
+- [ ] Split drag into pressure and viscous parts vs α
+- [ ] Flow fields near stall (16–19°): separation location and growth
+- [ ] Cp distributions near stall
 - [ ] Look for correlations of the error with physical indicators
-      (CL/CL_max, adverse pressure gradient, trailing-edge skin friction)
-- [ ] Compare CL_max and the angle of stall with the experiment
+      (first result for SST: CD error vs CL/CL_max)
 - [ ] Test whether the error trends transfer to another geometry (→ Phase 1c, NACA 4412)
-      the error trends transfer to another geometry
 - [ ] Report: limits of RANS near stall and basis for the multi-fidelity correction
 
 ## Phase 1c: Cambered airfoil with trailing-edge separation (NACA 4412)
