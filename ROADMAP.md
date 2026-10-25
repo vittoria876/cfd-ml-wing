@@ -34,6 +34,7 @@ to an interactive tool for multi-element wings in ground effect.
 - [ ] Cp distributions near stall
 - [ ] Look for correlations of the error with physical indicators
       (first result for SST: CD error vs CL/CL_max)
+- [ ] Test the adverse pressure gradient hypothesis (CD error vs rear upper-surface dCp/dx)
 - [ ] Test whether the error trends transfer to another geometry (→ Phase 1c, NACA 4412)
 - [ ] Report: limits of RANS near stall and basis for the multi-fidelity correction
 
