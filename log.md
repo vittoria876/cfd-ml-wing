@@ -533,3 +533,16 @@ CFD values: averaged over the last 1000 iterations. Full data:
   - plot the CD error against it for SST, then for Spalart–Allmaras and SST with
     transition: does the relation hold across models?
   - repeat on the NACA 4412 (Phase 1c): does it hold for another geometry?
+
+### Turbulence model comparison: setup
+- setup_case.py now takes `--model SST | SA | SSTLM`
+  (kOmegaSST / SpalartAllmaras / kOmegaSSTLM); case prefixes naca0012 / sa / sstlm
+- Freestream values: SA ν̃∞ = 3ν (NASA TMR convention for CFL3D);
+  SST-LM Re_θt∞ ≈ 1225 from the Langtry–Menter correlation at Tu ≈ 0.052%, γ∞ = 1
+- Each SA/SST-LM case initialised from the converged SST case at the same angle
+  ([scripts/run_model.sh](scripts/run_model.sh)) → angles independent
+- Transition fields (Re_θt, γ) kept first order in stage 2 for robustness
+- Note: SST-LM predicts laminar regions → compare with untripped data
+  (Abbott & von Doenhoff), not with Ladson's tripped data
+- New script [setup_case_models.py](scripts/setup_case_models.py): same setup as
+  setup_case.py (used for the validation, unchanged), plus `--model SST | SA | SSTLM`
