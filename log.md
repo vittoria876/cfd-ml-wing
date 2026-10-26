@@ -782,3 +782,17 @@ CFD values: averaged over the last 1000 iterations. Full data:
 - Start-up: SST 0° from uniform flow → SST 13.87° from 0° → SA 13.87° from SST
 - New general script [scripts/run_case.sh](scripts/run_case.sh): one case,
   both stages, optional mapFields initialisation
+
+### NACA 4412 experimental data: what it shows
+- Cp: suction peak −6.21 at the LE; lower-surface stagnation at x/c ≈ 0.028;
+  upper-surface plateau Cp ≈ −0.41 from x/c ≈ 0.79 to the TE (separated region)
+- CL from integrating the tap pressures ≈ 1.67 (approximate: 51 taps, pressure only)
+- Velocity profiles (near-wall u/U_ref at ~0.004c off the wall):
+  0.38, 0.25, 0.11, 0.02, −0.04, −0.10 at x/c = 0.675 … 0.953
+  → flow reversal between 0.84 and 0.90, separation at x/c ≈ 0.86 (interpolated)
+- Separated region thin and weak: reversed layer ~0.010c (x/c 0.897) and
+  ~0.019c (x/c 0.953) thick, backflow ≤ 10% of U_ref
+- Boundary layer roughly triples in thickness from x/c 0.68 to 0.95;
+  peak −u'v' grows (0.0070 → 0.0168 U_ref²) and moves away from the wall
+- Pressure plateau starts slightly before the velocity-based separation
+  (~0.79 vs ~0.86): recovery stalls as the BL thickens; taps sparse there
