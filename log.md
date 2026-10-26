@@ -685,3 +685,14 @@ CFD values: averaged over the last 1000 iterations. Full data:
   rear wing in the car's wake likely fully turbulent
 
 ![Drag polar and untripped comparison](results/polar_models.png)
+
+- Considered: SST-LM for drag near stall, SST elsewhere. Rejected:
+  1. SST-LM's near-stall agreement with Ladson (tripped) comes from laminar
+     regions absent in the experiment cancelling the shared near-stall error →
+     right number for the wrong reason (cf. error cancellation in the mesh study)
+  2. Switching models by angle creates an artificial jump in the dataset
+     (18% drag difference at 0°) that the ML model would learn as physics
+  3. No untripped drag data near stall (Abbott stops at CL ≈ 1.26) to verify it
+- Principle: choose the model by the real boundary-layer state (turbulent → SST,
+  laminar regions → SST-LM), consistently for the whole dataset; handle the
+  near-stall drag error with a learned correction instead
