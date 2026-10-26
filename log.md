@@ -576,3 +576,38 @@ CFD values: averaged over the last 1000 iterations. Full data:
 - New comparison script for several models:
   [scripts/compare_models.py](scripts/compare_models.py)
   (compare_forces.py kept unchanged, as cited in the report)
+
+### SST vs SA comparison ([scripts/compare_models.py](scripts/compare_models.py))
+| α | CL SST | CL SA | CL Ladson | CD SST | CD SA | CD Ladson | ΔCD SST | ΔCD SA |
+|---|---|---|---|---|---|---|---|---|
+| 0° | 0.0000 | 0.0000 | −0.0088 | 0.00786 | 0.00828 | 0.00808 | −2.7% | +2.5% |
+| 2° | 0.2186 | 0.2207 | 0.2118 | 0.00799 | 0.00843 | 0.00817 | −2.2% | +3.2% |
+| 4° | 0.4366 | 0.4401 | 0.4283 | 0.00843 | 0.00888 | 0.00838 | +0.7% | +6.0% |
+| 6° | 0.6522 | 0.6568 | 0.6462 | 0.00921 | 0.00968 | 0.00858 | +7.3% | +12.8% |
+| 8° | 0.8627 | 0.8689 | 0.8589 | 0.01040 | 0.01090 | 0.00999 | +4.2% | +9.2% |
+| 10° | 1.0656 | 1.0738 | 1.0628 | 0.01213 | 0.01269 | 0.01169 | +3.8% | +8.5% |
+| 11° | 1.1619 | 1.1724 | 1.1598 | 0.01331 | 0.01385 | 0.01234 | +7.9% | +12.2% |
+| 12° | 1.2548 | 1.2678 | 1.2546 | 0.01471 | 0.01525 | 0.01297 | +13.4% | +17.6% |
+| 13° | 1.3438 | 1.3592 | 1.3423 | 0.01640 | 0.01694 | 0.01416 | +15.8% | +19.6% |
+| 14° | 1.4250 | 1.4454 | 1.4253 | 0.01849 | 0.01902 | 0.01562 | +18.4% | +21.7% |
+| 15° | 1.4972 | 1.5250 | 1.5004 | 0.02110 | 0.02163 | 0.01792 | +17.7% | +20.7% |
+| 16° | 1.5602 | 1.5954 | 1.5649 | 0.02453 | 0.02504 | 0.02085 | +17.6% | +20.1% |
+| 17° | 1.6050 | 1.6515 | 1.6150 | 0.02937 | 0.02977 | 0.02464 | +19.2% | +20.9% |
+| 18° | 1.6304 | 1.6803 | post-stall | 0.03630 | 0.03719 | post-stall | – | – |
+| 19° | 1.6228 | 1.6439 | post-stall | 0.04740 | 0.05217 | post-stall | – | – |
+
+- Lift: SST within ±0.6% (6–17°); SA consistently high, growing with α
+  (+1.0% at 10° → +2.3% at 17°), CL_max 1.68 vs exp. ≈ 1.62 → SST better for lift
+- Neither model predicts the stall (CL drop 18→19°: SA −2.2%, SST −0.5%; exp. ~30–40%)
+  → limitation of steady RANS, not of one model
+- Drag error has the same shape in both models (rise 10→14°, plateau ~14–17°);
+  SA shifted up by ~3–5 points everywhere (higher drag already in attached flow)
+- The bump at 6° appears in both models → most likely in the experimental data
+  (Ladson's 6° points slightly low), not in the CFD
+- Common error shape across two models → systematic, predictable error:
+  supports a learned correction based on a physical indicator
+- Convergence: SA CL std 3–5e-5 at 15–19° (full 6000 iterations); SST's
+  high-angle runs stopped early on residuals with forces still moving (std ~1e-3)
+- SST remains the choice for the dataset
+
+![SST vs SA](results/sweep_models.png)
