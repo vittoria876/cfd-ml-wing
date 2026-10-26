@@ -750,3 +750,22 @@ CFD values: averaged over the last 1000 iterations. Full data:
     better without correction (reason unknown) → comparisons qualitative only
   - Experimental Cp: upper-surface pressure plateau from x/c ≈ 0.75–0.8 to the
     TE → separated region
+
+### NACA 4412 geometry ([scripts/naca4digit.py](scripts/naca4digit.py))
+- General NACA 4-digit script (any code); camber line + thickness applied
+  perpendicular to it; x⁴ coefficient 0.1036 (TMR: sharp TE at x = 1)
+- NACA 4412: camber 0.04 at x = 0.4, thickness 0.12; TE closes exactly;
+  leading point at (−0.0003, 0.0028), matching the experimental LE tap
+- Check against the 51 pressure-tap coordinates: mean distance 2.4×10⁻⁴ c,
+  max 1.2×10⁻³ c at x = 0.991 (lower surface near the TE): the real model used
+  the original formula, with a blunt TE ~0.25% c thick → the check detects
+  NASA's geometry modification itself
+
+### General mesh script ([scripts/make_cmesh.py](scripts/make_cmesh.py))
+- Same single-block C-grid as make_cmesh_naca0012.py (unchanged, cited in the
+  reports), but reads any airfoil from a coordinates file
+- Upper and lower surfaces distributed separately (different lengths on a
+  cambered airfoil); wake and far field start at the actual TE point;
+  first cell height as an option
+- NACA 4412: first cell 1×10⁻⁵ m (flat-plate estimate for y⁺ = 1 at
+  Re = 1.52 × 10⁶: ~1.6×10⁻⁵ m, reduced for the suction peak at 13.87°)
