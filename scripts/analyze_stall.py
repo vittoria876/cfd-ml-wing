@@ -1,9 +1,14 @@
 import re
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
+
+# Usage: python3 analyze_stall.py [prefix]   (naca0012 = SST, sa = SA, sstlm = SST-LM)
+prefix = sys.argv[1] if len(sys.argv) > 1 else "naca0012"
+label = {"naca0012": "SST", "sa": "SA", "sstlm": "SST-LM"}.get(prefix, prefix)
 
 root = Path.home() / "cfd-ml-wing"
 angles = [0, 2, 4, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
@@ -55,7 +60,7 @@ def drag_split(case):
 
 rows, cps = [], {}
 for a in angles:
-    case = root / "cases" / f"naca0012_a{a}"
+    case = root / "cases" / f"{prefix}_a{a}"
     last = latest(case)
     U = internal(last / "U", "vector")
     p = internal(last / "p", "scalar")
@@ -78,10 +83,11 @@ for a in angles:
         cps[a] = (fc[up, 0], p[cells[up]] / (0.5 * U_inf**2))
 
 r = np.array(rows)
+print(f"=== {label} ({prefix}) ===")
 print(f"{'alpha':>5} {'CD':>9} {'CD_press':>9} {'CD_visc':>9} {'press %':>8} {'x_sep/c':>8}")
 for a, cd, cd_p, cd_v, xs in r:
     print(f"{a:5.0f} {cd:9.5f} {cd_p:9.5f} {cd_v:9.5f} {100*cd_p/cd:8.1f} {xs:8.3f}")
-np.savetxt(root / "results" / "stall_sst.csv", r, delimiter=",", fmt="%.6g",
+np.savetxt(root / "results" / f"stall_{prefix}.csv", r, delimiter=",", fmt="%.6g",
            header="alpha,CD,CD_pressure,CD_viscous,x_sep", comments="")
 
 # ---- Plots ----
@@ -89,19 +95,19 @@ fig, ax = plt.subplots(1, 3, figsize=(17, 5))
 ax[0].plot(r[:, 0], r[:, 2], "C3o-", label="Pressure drag")
 ax[0].plot(r[:, 0], r[:, 3], "C0s-", label="Viscous drag")
 ax[0].plot(r[:, 0], r[:, 1], "k^--", ms=4, label="Total")
-ax[0].set(xlabel="α [deg]", ylabel="CD", title="Drag split (SST, medium mesh)")
+ax[0].set(xlabel="α [deg]", ylabel="CD", title=f"Drag split ({label}, medium mesh)")
 ax[1].plot(r[:, 0], r[:, 4], "C2o-")
 ax[1].set(xlabel="α [deg]", ylabel="x_sep / c",
-          title="Separation point, upper surface (1 = attached)", ylim=(0.5, 1.02))
+          title=f"Separation point, upper surface ({label}; 1 = attached)", ylim=(0.5, 1.02))
 cmap = plt.get_cmap("viridis")
 for k, (a, (x, cp)) in enumerate(cps.items()):
     ax[2].plot(x, cp, color=cmap(k / max(1, len(cps) - 1)), label=f"α = {a}°")
 ax[2].invert_yaxis()
-ax[2].set(xlabel="x/c", ylabel="Cp", title="Upper surface Cp near stall")
+ax[2].set(xlabel="x/c", ylabel="Cp", title=f"Upper surface Cp near stall ({label})")
 for axis in ax:
     axis.grid(True, alpha=0.3)
 ax[0].legend(fontsize=8)
 ax[2].legend(fontsize=8)
 fig.tight_layout()
-fig.savefig(root / "results" / "stall_sst.png", dpi=150)
-print(f"Saved: {root}/results/stall_sst.png and stall_sst.csv")
+fig.savefig(root / "results" / f"stall_{prefix}.png", dpi=150)
+print(f"Saved: {root}/results/stall_{prefix}.png and stall_{prefix}.csv")
