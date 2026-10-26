@@ -13,6 +13,8 @@ case 2DN00: [2D NACA 0012 Airfoil Validation](https://tmbwg.github.io/turbmodels
 | `n0012cp_cfl3d_sst.dat` | Cp vs x, both surfaces, at α = 0°, 10°, 15° | CFD: NASA CFL3D, SST model | 897 × 257 grid, Re = 6 × 10⁶, M = 0.15 |
 | `n0012clcd_cfl3d_sst.dat` | CL and CD vs angle of attack | CFD: NASA CFL3D, SST model | 897 × 257 grid, Re = 6 × 10⁶, M = 0.15 |
 | `[NASA airfoil points file]` | NACA 0012 surface coordinates (TMR definition) | NASA TMR | Sharp trailing edge at x/c = 1 |
+| `0012_abbottdata_cl.dat` | CL vs angle of attack | Experiment: Abbott & von Doenhoff, *Theory of Wing Sections* | Re = 6 × 10⁶, **not tripped** (free transition); digitised, approximate |
+| `0012_abbottdata_cd.dat` | CD vs **CL** (drag polar), CL up to ≈ 1.26 | Experiment: Abbott & von Doenhoff, *Theory of Wing Sections* | Re = 6 × 10⁶, **not tripped**; digitised, approximate |
 
 ## File format
 
@@ -41,6 +43,10 @@ All `.dat` files use the Tecplot text format:
   correction, and have high numerical error very close to the trailing edge
   (see the file header). They are a reference for what the SST model predicts,
   not for the true flow.
+  - **Abbott & von Doenhoff** is untripped: compare it with transition-model results
+  (SST-LM), not with fully turbulent RANS. Its CD is given against CL (drag polar),
+  so compare at the same CL, not at the same angle. Untripped CD at CL ≈ 0 is
+  ≈ 0.0058–0.0059, ~28% below Ladson's tripped 0.0081 (laminar flow, lower friction)
 
 ## References
 
