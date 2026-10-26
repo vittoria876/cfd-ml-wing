@@ -734,3 +734,19 @@ CFD values: averaged over the last 1000 iterations. Full data:
   RANS predicts; first test with measured separation location and velocity profiles
 - Detailed data at one angle only → the indicator test (several angles) will need
   another data source (e.g. Abbott & von Doenhoff, NACA 4412 with roughness)
+
+- Case 2DN44 details:
+  - Geometry: NACA 4412 with the x⁴ thickness coefficient changed from
+    0.1015 to 0.1036 → sharp TE at x/c = 1
+  - Experiment tripped (2.5%c upper, 10.3%c lower); CFD fully turbulent
+    → SST and SA are the relevant models (SST-LM not appropriate)
+  - Far field at 100c (same domain shape as this project's C-grid)
+  - Experimental conditions: U = 27.13 m/s, ν = 0.1605 cm²/s, c = 0.9012 m
+    → Re = 1.52 × 10⁶
+  - Velocity profiles traditionally compared at x/c = 0.6753, 0.7308, 0.7863,
+    0.8418, 0.8973, 0.9528
+  - NASA rates the case "somewhat weak": small tunnel; velocities normalised
+    with a non-standard reference (CFD u/U∞ ÷ ~0.93), yet lower-surface Cp agrees
+    better without correction (reason unknown) → comparisons qualitative only
+  - Experimental Cp: upper-surface pressure plateau from x/c ≈ 0.75–0.8 to the
+    TE → separated region
