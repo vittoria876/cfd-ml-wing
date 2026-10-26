@@ -7,3 +7,6 @@
 ## Reports
 1. [NACA 0012 validation](reports/01_naca0012_validation.md): CFD setup validated
    against experiment and NASA reference codes, mesh independence study
+2. [Turbulence model errors up to stall](report/02_turbulence_models_near_stall.md):
+   SST, SA and SST-LM from 0° to 19°, error structure, stall behaviour,
+   implications for the ML model
