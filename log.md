@@ -637,3 +637,11 @@ CFD values: averaged over the last 1000 iterations. Full data:
   → supports the adverse pressure gradient hypothesis
 
 ![Stall analysis SA](results/stall_sa.png)
+
+### Untripped reference data (Abbott & von Doenhoff)
+- Re = 6 × 10⁶, not tripped (free transition), digitised (approximate)
+- CL vs α (up to post-stall); CD vs CL (drag polar, CL ≤ ~1.26 only)
+- Untripped CD at CL ≈ 0: ~0.0058–0.0059, ~28% below Ladson's tripped 0.0081
+  (laminar flow → lower skin friction)
+- CL_max ≈ 1.60 at ~16.4°, then abrupt drop (1.09 at 17.3°)
+- Reference for SST-LM (transition model), compared at equal CL for drag
