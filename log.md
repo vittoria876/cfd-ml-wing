@@ -723,3 +723,14 @@ CFD values: averaged over the last 1000 iterations. Full data:
   final test in Phase 1c
 
 ![APG test](results/apg_test.png)
+
+## Phase 1c: NACA 4412 (cambered airfoil, trailing-edge separation)
+- Reference case: NASA TMR "2D NACA 4412 Airfoil Trailing Edge Separation"
+  (naca4412sep_val): M = 0.09, Re = 1.52 × 10⁶, α = 13.87°
+- Experiment: Coles & Wadcock; surface Cp and velocity profiles near the TE;
+  measured separation at x/c ≈ 0.85
+- Chosen by NASA because the NACA 4412 has a gradual trailing-edge stall (separation
+  growing with α), unlike the abrupt stall of the NACA 0012 → the type of stall
+  RANS predicts; first test with measured separation location and velocity profiles
+- Detailed data at one angle only → the indicator test (several angles) will need
+  another data source (e.g. Abbott & von Doenhoff, NACA 4412 with roughness)
