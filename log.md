@@ -645,3 +645,43 @@ CFD values: averaged over the last 1000 iterations. Full data:
   (laminar flow → lower skin friction)
 - CL_max ≈ 1.60 at ~16.4°, then abrupt drop (1.09 at 17.3°)
 - Reference for SST-LM (transition model), compared at equal CL for drag
+
+### SST-LM sweep (transition model, 0–19°)
+- All 15 angles completed to 6000 iterations
+- CD vs Ladson (tripped): −20% at 0°, shrinking to ~0% at 11–16°: the model keeps
+  laminar flow that the experiment's trip removed; at higher α the upper-surface
+  transition moves close to the LE. Still ~17% below SST at 15° (likely laminar
+  lower surface and a different TE boundary layer) → the near-match with Ladson at
+  high α is partly a mix of effects, not proof of accuracy
+- Convergence: CL std 2e-4–3e-3 from 6° upward (SST/SA ~1e-6): the transition
+  point keeps moving slightly; the jagged CD error at 11–14° is partly this wobble
+  → SST-LM values more uncertain than SST/SA
+- Lift: 0.7–1.2% above Ladson up to 16°; CL still rising at 19° (1.695):
+  transition modelling does not help with stall
+- Fair test = untripped data (Abbott & von Doenhoff) at equal CL → compare_polar.py
+
+### Comparison with untripped data (Abbott & von Doenhoff), drag at equal CL ([scripts/compare_polar.py](scripts/compare_polar.py))
+| CL | SST | SA | SST-LM |
+|---|---|---|---|
+| ≈ 0 | +33% | +40% | +9% |
+| ≈ 0.22 | +34% | +41% | +10% |
+| ≈ 0.44 | +29% | +36% | +8% |
+| ≈ 0.65 | +19% | +24% | +1% |
+| ≈ 0.87 | +15% | +20% | +2% |
+| ≈ 1.07 | +9% | +13% | −2% |
+| ≈ 1.17 | +9% | +12% | −2% |
+
+- Fully turbulent models overpredict untripped drag by 30–40% at low CL
+  (laminar regions in the real flow); the gap shrinks with CL as real transition
+  moves toward the LE
+- SST-LM within ±2% for CL 0.65–1.17; +8–10% at low CL (transition far aft and
+  sensitive; digitised data approximate)
+- Lift: all models close to Abbott, slightly below at 10–11°; untripped stall
+  abrupt at ~16.4° (CL ≈ 1.60), missed by all models
+- Conclusion: the best model depends on the real boundary-layer state:
+  turbulent → SST; laminar regions → SST-LM; near stall → none
+- SST-LM converges less cleanly (CL std up to 1e-3) → noisier dataset values
+- Open for race car wings: front wing in clean air may have laminar regions;
+  rear wing in the car's wake likely fully turbulent
+
+![Drag polar and untripped comparison](results/polar_models.png)
