@@ -611,3 +611,29 @@ CFD values: averaged over the last 1000 iterations. Full data:
 - SST remains the choice for the dataset
 
 ![SST vs SA](results/sweep_models.png)
+
+### Drag split and separation, SA vs SST ([scripts/analyze_stall.py](scripts/analyze_stall.py), now `python3 analyze_stall.py <prefix>`)
+| α | CD_visc SST | CD_visc SA | CD_press SST | CD_press SA | x_sep/c SST | x_sep/c SA |
+|---|---|---|---|---|---|---|
+| 0° | 0.00653 | 0.00690 | 0.00133 | 0.00138 | attached | attached |
+| 10° | 0.00602 | 0.00629 | 0.00611 | 0.00638 | attached | attached |
+| 13° | 0.00564 | 0.00580 | 0.01076 | 0.01113 | attached | 0.993 |
+| 14° | 0.00548 | 0.00559 | 0.01301 | 0.01341 | attached | 0.966 |
+| 15° | 0.00530 | 0.00536 | 0.01580 | 0.01625 | 0.997 | 0.929 |
+| 16° | 0.00510 | 0.00510 | 0.01940 | 0.01991 | 0.964 | 0.868 |
+| 17° | 0.00489 | 0.00484 | 0.02434 | 0.02491 | 0.892 | 0.788 |
+| 18° | 0.00464 | 0.00455 | 0.03153 | 0.03262 | 0.788 | 0.667 |
+| 19° | 0.00434 | 0.00423 | 0.04289 | 0.04793 | 0.651 | 0.504 |
+
+- SA's constant drag offset vs SST is skin friction: viscous drag +5.7% at 0°
+  (pressure drag nearly equal); at high α SA pressure drag also +3–4%
+- SA separates ~2° earlier (onset 13° vs 15°) and faster (x_sep/c 0.50 vs 0.65 at 19°)
+- Both models: gradual trailing-edge stall; no abrupt leading-edge breakdown
+- Open question: SA has more separation but more lift than SST. The separation check
+  uses only the wall-adjacent cells (where the flow reverses, not how thick the
+  separated region is); SA's reversed region may be thinner. To check with velocity
+  profiles near the TE (and with the NACA 4412's measured profiles)
+- In both models the CD error starts rising at 10–11°, before separation
+  → supports the adverse pressure gradient hypothesis
+
+![Stall analysis SA](results/stall_sa.png)
