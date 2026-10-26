@@ -796,3 +796,54 @@ CFD values: averaged over the last 1000 iterations. Full data:
   peak −u'v' grows (0.0070 → 0.0168 U_ref²) and moves away from the wall
 - Pressure plateau starts slightly before the velocity-based separation
   (~0.79 vs ~0.86): recovery stalls as the BL thickens; taps sparse there
+
+### NACA 4412 runs (medium mesh, first cell 1×10⁻⁵ m)
+| Case | CL | CD |
+|---|---|---|
+| SST, 0° | 0.418 | 0.0106 |
+| SST, 13.87° | 1.639 | 0.0302 |
+| SA, 13.87° | 1.718 | 0.0293 |
+| Exp. (integrated taps, approx.) | ≈ 1.67 | – |
+
+- CL at 0° ≈ 0.42: cambered airfoil (zero-lift angle around −4°)
+- At 13.87°: SST ~2% below and SA ~3% above the approximate experimental CL;
+  SA ~5% more lift than SST (same pattern as on the NACA 0012)
+- SA slightly less drag than SST here (opposite of the NACA 0012)
+- Comparison script: [scripts/compare_4412.py](scripts/compare_4412.py)
+  (Cp, separation point, velocity and shear stress profiles; upper/lower surfaces
+  split by the camber line, since the lower surface lies above y = 0 near the TE)
+
+### NACA 4412 results (α = 13.87°, medium mesh)
+- Converged (CL std 1.4e-6 SST, 5e-5 SA); y⁺ max 1.16 (SST), 1.24 (SA) ✓
+
+| | Exp. | SST | SA |
+|---|---|---|---|
+| CL | ≈ 1.67 (taps) | 1.639 | 1.718 |
+| CD | – | 0.03015 | 0.02929 |
+| Separation x/c | ≈ 0.86 | 0.826 | 0.809 |
+| Cp min | −6.21 | −7.02 | −7.42 |
+| Upper Cp at x/c 0.85–0.98 | ≈ −0.41 (plateau) | ≈ −0.10 | ≈ −0.08 |
+
+- Both models separate 3–5% chord too early; SA earlier than SST (as on the 0012)
+- CFD misses the upper-surface pressure plateau: pressure keeps recovering to
+  Cp ≈ −0.1 instead of stalling at −0.41 → the CFD separated region barely
+  affects the pressure
+- Velocity profiles: SST matches upstream of separation; SA too full near the wall.
+  In the separated region both CFD boundary layers are too thin; the experiment's
+  reversed layer (~1–2% c) is weak in SST and extremely thin in SA
+- SA puzzle from Phase 1b explained: SA reverses only in a very thin near-wall layer
+  while the rest of its BL stays fast → "earlier separation" at the wall but less
+  displacement, more lift. The wall-cell separation check was misleading on its own
+- Turbulent shear stress −u'v': both models ~25–50% too low, peak too close to the
+  wall (SST closer to exp. than SA) → too little mixing, consistent with the thin BL
+  and the missing pressure plateau
+- Caveats: NASA rates the case "somewhat weak" (small tunnel; 0.93 normalisation
+  uncertain → magnitudes approximate, shapes and locations robust); medium mesh only
+- Nuance vs Phase 1b: on the 0012 (attached, Re 6e6) the drag suggested a TE
+  boundary layer too thick; here (separated, Re 1.52e6) the measured BL is too thin
+  → to revisit
+- Next: compare with NASA's CFL3D SA/SST results for this case
+
+![NACA 4412 Cp](results/naca4412_cp.png)
+![NACA 4412 velocity profiles](results/naca4412_profiles_u.png)
+![NACA 4412 shear stress profiles](results/naca4412_profiles_uv.png)
