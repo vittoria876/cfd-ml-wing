@@ -769,3 +769,16 @@ CFD values: averaged over the last 1000 iterations. Full data:
   first cell height as an option
 - NACA 4412: first cell 1×10⁻⁵ m (flat-plate estimate for y⁺ = 1 at
   Re = 1.52 × 10⁶: ~1.6×10⁻⁵ m, reduced for the suction peak at 13.87°)
+
+- NACA 4412 mesh (medium, first cell 1×10⁻⁵ m): 60,000 cells, all positive
+  - Upper / lower surface lengths 1.0355 c / 1.0126 c (camber)
+  - Worst neighbour size ratio 0.78; non-orthogonality max 75° (2 faces > 70°),
+    avg 5.0°; skewness 0.35 (0012: 0.18) → asymmetric shape, still well within limits
+  - Locating the 2 faces > 70° before running
+- 4 cells with non-orthogonality > 70° located at x ≈ 1, y = 79–100c (skinny
+  far-field columns above the TE; asymmetric due to camber) → harmless
+- Conditions: U∞ = 31.13 m/s (M = 0.09 at T = 536 °R ≈ 298 K),
+  ν = 2.048×10⁻⁵ m²/s → Re = 1.52 × 10⁶; Mach 0.09 for freestream k, ω
+- Start-up: SST 0° from uniform flow → SST 13.87° from 0° → SA 13.87° from SST
+- New general script [scripts/run_case.sh](scripts/run_case.sh): one case,
+  both stages, optional mapFields initialisation
