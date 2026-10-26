@@ -563,3 +563,16 @@ CFD values: averaged over the last 1000 iterations. Full data:
   NASA's, CD a few % below at high α
 - Downloaded n0012clcd_cfl3d_sa.dat, n0012cp_cfl3d_sa.dat, n0012cf_cfl3d_sa.dat
   (and n0012cf_cfl3d_sst.dat) into references/
+
+### Spalart–Allmaras sweep (0–19°, medium mesh)
+- All 15 angles completed to 6000 iterations (initialised from the SST solutions)
+- Check vs NASA SA (mean of 7 codes): CL −1.8% (10°), −1.7% (15°) (≈1.1% compressibility);
+  CD +1.4% (0°), +2.6% (10°), +1.6% (15°) → setup consistent with NASA
+- Unlike SST, SA drag on the medium mesh is slightly above NASA's (SST was below)
+- SA vs SST: more lift at high α (+1.9% at 15°, +3.1% at 18°); CL_max ≈ 1.68 at 18°
+  (exp. ≈ 1.62; SST 1.63) → SA overpredicts maximum lift
+- SA also misses the stall (CL only −2% from 18° to 19°): both models fail the
+  same way → limitation of steady RANS rather than of one model
+- New comparison script for several models:
+  [scripts/compare_models.py](scripts/compare_models.py)
+  (compare_forces.py kept unchanged, as cited in the report)
