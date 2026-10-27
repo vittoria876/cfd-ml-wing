@@ -892,3 +892,40 @@ CFD values: averaged over the last 1000 iterations. Full data:
 ![NACA 4412 Cp with NASA](results/naca4412_cp.png)
 ![NACA 4412 velocity profiles with NASA](results/naca4412_profiles_u.png)
 ![NACA 4412 shear stress with NASA](results/naca4412_profiles_uv.png)
+
+### NACA 4412 fine mesh (SST mesh/variant test)
+- Fine mesh (refine 2): 240,000 cells, first cell 5×10⁻⁶ m; worst neighbour ratio
+  0.88; non-orthogonality max 64° (no faces > 70°), skewness 0.35
+- SST at 13.87° initialised from the medium-mesh SST solution
+- Test: fine-mesh SST moving toward NASA's SST (CL ≈ 1.616, CD ≈ 0.0316) → mesh
+  effect; barely changing → SST variant
+- Fine-mesh SST (13.87°): CL 1.6281 ± 0.0004, CD 0.03103 ± 0.00002; y⁺ max 0.58
+- Medium → fine: CL −0.7%, CD +2.9%, toward NASA's SST
+  (vs NASA mean: CL +1.5% → +0.8%, CD −4.4% → −1.6%; CD ≈ CFL3D's 0.0311)
+- Remaining difference within NASA's code-to-code spread (CFL3D vs FUN3D CD ~3%)
+  → the SST difference was mainly mesh resolution, not the model variant
+- SST slightly unsteady on the fine mesh (CL std 4e-4 vs 1e-6 on medium),
+  as NASA reports for this case on refined grids
+### NACA 4412: fine-mesh SST compared
+| | CL | CD | CL std | x_sep/c | Cp min | upper Cp 0.85–0.98 |
+|---|---|---|---|---|---|---|
+| Exp. | ≈ 1.67 | – | – | ≈ 0.86 | −6.21 | ≈ −0.41 |
+| SST medium | 1.639 | 0.03015 | 1.4e-6 | 0.826 | −7.02 | −0.10 |
+| SST fine | 1.628 | 0.03102 | 1.2e-4 | 0.811 | −6.95 | −0.10 |
+| SA medium | 1.718 | 0.02929 | 5.0e-5 | 0.809 | −7.42 | −0.08 |
+
+- Fine mesh: forces closer to NASA's SST (CL +0.8%, CD −1.7%), but Cp unchanged,
+  velocity profiles almost unchanged, −u'v' only ~5% higher, still ~15–20% below
+  NASA's SST at x/c 0.79–0.95
+- Corrected conclusion: mesh explains most of the force difference vs NASA's SST,
+  but not the boundary-layer difference → NASA's SST produces more turbulence in the
+  separating BL than OpenFOAM's kOmegaSST (implementation/variant difference);
+  in the forces this is only ~1–2%
+- Separation point mesh-sensitive (0.826 → 0.811): wall-cell detection of a thin,
+  weak reversed region → uncertainty ~±0.015c; judge separation from full profiles
+- Comparison with experiment unchanged on both meshes and in NASA's codes: no
+  pressure plateau, −u'v' too low, BL too thin near the TE → model limitations
+
+![NACA 4412 Cp](results/naca4412_cp.png)
+![NACA 4412 velocity profiles](results/naca4412_profiles_u.png)
+![NACA 4412 shear stress](results/naca4412_profiles_uv.png)
