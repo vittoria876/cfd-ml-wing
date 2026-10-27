@@ -926,6 +926,6 @@ CFD values: averaged over the last 1000 iterations. Full data:
 - Comparison with experiment unchanged on both meshes and in NASA's codes: no
   pressure plateau, −u'v' too low, BL too thin near the TE → model limitations
 
-![NACA 4412 Cp](results/naca4412_cp.png)
-![NACA 4412 velocity profiles](results/naca4412_profiles_u.png)
-![NACA 4412 shear stress](results/naca4412_profiles_uv.png)
+![NACA 4412 Cp](results/naca4412_cp1.png)
+![NACA 4412 velocity profiles](results/naca4412_profiles_u1.png)
+![NACA 4412 shear stress](results/naca4412_profiles_uv1.png)
