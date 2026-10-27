@@ -871,3 +871,24 @@ CFD values: averaged over the last 1000 iterations. Full data:
 - NASA's own peak −u'v': SA 0.0079, SST 0.0115 vs experiment 0.0168 (last station)
   → NASA's codes also underpredict the turbulent shear stress by ~30–50%, SST closer
   than SA: same as this project's results → confirmed model limitation
+
+### NACA 4412: this CFD vs NASA's CFD vs experiment
+- SA: this CFD on top of NASA CFL3D for Cp, velocity profiles and −u'v' at all
+  six stations; CL −0.1%, CD +0.9% → full pipeline (geometry, general mesh
+  script, setup, post-processing) validated on a cambered airfoil with separation
+- Model limitations confirmed: all four CFD results (this CFD and NASA, SA and SST)
+  miss the upper-surface pressure plateau, underpredict −u'v' in the separating BL
+  (peak too close to the wall) and give a too-thin BL near the TE
+- SST: same Cp as NASA, but NASA's SST has ~15–25% more shear stress, extending
+  further from the wall → thicker BL, velocity profiles closer to the experiment
+  (almost on the data at x/c 0.68–0.84) → explains this CFD's +1.5% CL / −4.4% CD
+- Candidate causes: (1) mesh (NASA ~230k cells ≈ this project's fine mesh; medium
+  mesh gave ~4–5% less drag on the 0012); (2) SST variant (OpenFOAM kOmegaSST vs
+  NASA's "SSTm"). SA matching NASA on the same mesh suggests SA is less
+  resolution-sensitive here
+- Test: SST on the NACA 4412 fine mesh
+- For separating flow SST > SA in the BL; consistent with choosing SST for the dataset
+
+![NACA 4412 Cp with NASA](results/naca4412_cp.png)
+![NACA 4412 velocity profiles with NASA](results/naca4412_profiles_u.png)
+![NACA 4412 shear stress with NASA](results/naca4412_profiles_uv.png)
