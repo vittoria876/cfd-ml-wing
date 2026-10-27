@@ -847,3 +847,21 @@ CFD values: averaged over the last 1000 iterations. Full data:
 ![NACA 4412 Cp](results/naca4412_cp.png)
 ![NACA 4412 velocity profiles](results/naca4412_profiles_u.png)
 ![NACA 4412 shear stress profiles](results/naca4412_profiles_uv.png)
+
+### Comparison with NASA's CFD (NACA 4412, 897×257 grid)
+| | This CFD | NASA CFL3D | NASA FUN3D | Δ vs NASA mean |
+|---|---|---|---|---|
+| SA CL | 1.7176 | 1.7210 | 1.7170 | −0.1% |
+| SA CD | 0.02929 | 0.02861 | 0.02947 | +0.9% |
+| SST CL | 1.6390 | 1.616 | 1.615 | +1.5% |
+| SST CD | 0.03015 | 0.0311 | 0.0320 | −4.4% |
+
+- SA setup confirmed on a cambered airfoil (CL −0.1%, CD between the two codes)
+- SST: +1.5% CL, −4.4% CD; consistent with the medium-mesh effect found on the
+  NACA 0012 (CD ~4–5% low at high α; NASA's grid ≈ this project's fine mesh);
+  NASA also notes SST does not converge readily to a steady state on this case
+  (quasi-steady, small drag oscillations)
+- NASA's codes give essentially the same forces with the same models → the
+  discrepancies vs experiment are model limitations, not setup errors
+- NASA files: Cp, velocity profiles (already ÷0.93, same lines as the experiment),
+  u'v' profiles, upper-surface Cf, for SA and SST
