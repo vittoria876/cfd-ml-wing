@@ -865,3 +865,9 @@ CFD values: averaged over the last 1000 iterations. Full data:
   discrepancies vs experiment are model limitations, not setup errors
 - NASA files: Cp, velocity profiles (already ÷0.93, same lines as the experiment),
   u'v' profiles, upper-surface Cf, for SA and SST
+
+- NASA u'v' files: uv = (u'v'/U∞²)/0.93², same lines and sign convention as the
+  experiment (negative in the BL)
+- NASA's own peak −u'v': SA 0.0079, SST 0.0115 vs experiment 0.0168 (last station)
+  → NASA's codes also underpredict the turbulent shear stress by ~30–50%, SST closer
+  than SA: same as this project's results → confirmed model limitation
