@@ -11,6 +11,9 @@ refs = root / "references" / "naca4412"
 U_inf, u_ratio, window = 31.13, 0.93, 1000     # U_ref ~ 0.93 U_inf (NASA)
 cases = {"SST": ("n4412_sst_a13.87", "C0"), "SA": ("n4412_sa_a13.87", "C2")}
 exp_sep, exp_cl, exp_plateau = 0.86, 1.67, -0.41
+# NASA reference results on the 897x257 grid: (CL, CD)
+nasa_forces = {"SA": {"CFL3D": (1.7210, 0.02861), "FUN3D": (1.7170, 0.02947)},
+               "SST": {"CFL3D": (1.616, 0.0311), "FUN3D": (1.615, 0.0320)}}
 
 def list_body(path):
     t = Path(path).read_text()
@@ -37,38 +40,54 @@ def forces(case):
     last = data[data[:, 0] > data[-1, 0] - window]
     return last[:, 4].mean(), last[:, 1].mean(), last[:, 4].std()
 
-def read_numeric(path, ncol):
-    rows = []
+def read_tecplot(path):
+    """Tecplot text file -> (column names, {zone title: array}); no zones -> key 'all'."""
+    names, zones, cur = [], {}, "all"
     for line in Path(path).read_text().splitlines():
         s = line.strip()
-        if not s or s[0].isalpha() or s[0] == "#":
+        if not s or s[0] == "#":
             continue
-        rows.append([float(v) for v in s.split()[:ncol]])
-    return np.array(rows)
-
-def read_profiles(path):
-    zones, cur = {}, None
-    for line in Path(path).read_text().splitlines():
-        s = line.strip()
-        m = re.match(r'ZONE T="([^"]*)"', s, re.I)
+        m = re.match(r'variables\s*=\s*(.*)', s, re.I)
+        if m:
+            names = [n.strip().strip('"').lower() for n in m.group(1).split(",")]
+            continue
+        m = re.match(r'zone.*t\s*=\s*"([^"]*)"', s, re.I)
         if m:
             cur = m.group(1)
             zones[cur] = []
             continue
-        if cur is None or not s or s[0].isalpha() or s[0] == "#":
-            continue
-        zones[cur].append([float(v) for v in s.split()[:5]])
-    return {k: np.array(v) for k, v in zones.items()}
+        try:
+            zones.setdefault(cur, []).append([float(v) for v in s.split()])
+        except ValueError:
+            pass
+    return names, {k: np.array(v) for k, v in zones.items() if v}
 
-# ---- Reference data and camber line ----
-exp_cp = read_numeric(refs / "naca4412_cp_expt.dat", 3)
-profiles = read_profiles(refs / "exp_profiles_new.dat")
+def col(names, name, default=-1):
+    return names.index(name) if name in names else default
+
+# ---- Reference data ----
+_, z = read_tecplot(refs / "naca4412_cp_expt.dat")
+exp_cp = z["all"]                                         # x, y, cp
+exp_names, profiles = read_tecplot(refs / "exp_profiles_new.dat")   # x, y, u, v, uv
+
+nasa = {}
+for label in cases:
+    tag, entry = label.lower(), {}
+    for kind in ("cp", "vel", "uv"):
+        f = refs / f"n4412_cfl3d_{kind}_{tag}.dat"
+        if f.exists():
+            entry[kind] = read_tecplot(f)
+        else:
+            print(f"(NASA file not found, skipped: {f.name})")
+    nasa[label] = entry
+
 geo = np.loadtxt(root / "scripts" / "naca4412.dat")
 i_le = int(np.argmin(geo[:, 0]))
 up_g, lo_g = geo[:i_le + 1][::-1], geo[i_le:]
 def camber(x):
     return 0.5 * (np.interp(x, up_g[:, 0], up_g[:, 1]) + np.interp(x, lo_g[:, 0], lo_g[:, 1]))
 
+# ---- This CFD ----
 res = {}
 for label, (name, _) in cases.items():
     case = root / "cases" / name
@@ -99,7 +118,6 @@ for label, (name, _) in cases.items():
     Rxy = internal(rfile[0], "symmTensor")[:, 1] if rfile else None
     cp = p[cells] / (0.5 * U_inf**2)
 
-    # Separation: near-wall flow along the upper surface reversed up to the TE
     tan = np.gradient(fc[up], axis=0)
     tan /= np.linalg.norm(tan, axis=1)[:, None]
     neg = np.einsum("ij,ij->i", U[cells[up], :2], tan) < 0
@@ -111,14 +129,13 @@ for label, (name, _) in cases.items():
             k -= 1
         x_sep = fc[up[k], 0]
 
-    # Profiles: interpolate cell-centre data onto the experimental points
     box = (C[:, 0] > 0.5) & (C[:, 0] < 1.3) & (C[:, 1] > -0.3) & (C[:, 1] < 0.5)
     vals = [U[box, 0], U[box, 1]] + ([Rxy[box]] if Rxy is not None else [])
     interp = LinearNDInterpolator(C[box, :2], np.column_stack(vals))
     prof = {}
-    for zname, z in profiles.items():
-        v = interp(z[:, :2])
-        v[0] = 0.0                                   # point on the wall
+    for zname, zz in profiles.items():
+        v = interp(zz[:, :2])
+        v[0] = 0.0
         prof[zname] = v
 
     cl, cd, cl_sd = forces(case)
@@ -127,13 +144,19 @@ for label, (name, _) in cases.items():
                       plateau=cp[up][sel].mean(), up=(fc[up, 0], cp[up]),
                       lo=(fc[lo, 0], cp[lo]), prof=prof, has_R=Rxy is not None)
 
-# ---- Table ----
+# ---- Tables ----
 print(f"{'':6} {'CL':>7} {'CD':>8} {'CL std':>8} {'x_sep/c':>8} {'Cp min':>7} {'plateau Cp':>10}")
 print(f"{'Exp.':6} {exp_cl:7.3f} {'-':>8} {'-':>8} {exp_sep:8.3f} {exp_cp[:, 2].min():7.2f} {exp_plateau:10.2f}")
 for label, r in res.items():
     print(f"{label:6} {r['cl']:7.3f} {r['cd']:8.5f} {r['cl_sd']:8.1e} {r['x_sep']:8.3f} "
           f"{r['cp_min']:7.2f} {r['plateau']:10.2f}")
-print("(Exp. CL from integrated tap pressures and plateau Cp: approximate)")
+print("(Exp. CL from integrated tap pressures and plateau Cp: approximate)\n")
+print("Comparison with NASA (897x257 grid):")
+for label, r in res.items():
+    cl_n = np.mean([v[0] for v in nasa_forces[label].values()])
+    cd_n = np.mean([v[1] for v in nasa_forces[label].values()])
+    print(f"  {label}: CL {r['cl']:.4f} vs {cl_n:.4f} ({100*(r['cl']-cl_n)/cl_n:+.1f}%), "
+          f"CD {r['cd']:.5f} vs {cd_n:.5f} ({100*(r['cd']-cd_n)/cd_n:+.1f}%)")
 
 # ---- Cp plot ----
 fig, ax = plt.subplots(figsize=(8, 5.5))
@@ -142,6 +165,11 @@ for label, (_, c) in cases.items():
     r = res[label]
     ax.plot(*r["up"], "-", color=c, lw=1.4, label=f"This CFD, {label}")
     ax.plot(*r["lo"], "-", color=c, lw=1.4)
+    if "cp" in nasa[label]:
+        names, z = nasa[label]["cp"]
+        d = z["all"]
+        ax.plot(d[:, col(names, "x", 0)], d[:, col(names, "cp", 1)], "--", color=c,
+                lw=1.0, label=f"NASA CFL3D, {label}")
 ax.invert_yaxis()
 ax.set(xlabel="x/c", ylabel="Cp", title="NACA 4412, α = 13.87°, Re = 1.52 × 10⁶")
 ax.grid(True, alpha=0.3)
@@ -150,29 +178,39 @@ fig.tight_layout()
 fig.savefig(root / "results" / "naca4412_cp.png", dpi=150)
 
 # ---- Velocity and shear stress profiles ----
-for qty, col, scale, fname, xlab in (
-        ("u", 2, u_ratio * U_inf, "naca4412_profiles_u.png", "u / U_ref"),
-        ("uv", 4, (u_ratio * U_inf)**2, "naca4412_profiles_uv.png", "−u'v' / U_ref²")):
+for qty, nasa_kind, fname, xlab in (("u", "vel", "naca4412_profiles_u.png", "u / U_ref"),
+                                    ("uv", "uv", "naca4412_profiles_uv.png", "−u'v' / U_ref²")):
     if qty == "uv" and not all(r["has_R"] for r in res.values()):
         print("R field missing: shear stress profiles skipped")
         continue
     fig, axs = plt.subplots(1, len(profiles), figsize=(18, 5), sharey=True)
     for a, (zname, z) in zip(axs, profiles.items()):
         dist = np.hypot(z[:, 0] - z[0, 0], z[:, 1] - z[0, 1])
-        sign = -1 if qty == "uv" else 1
-        a.plot(sign * z[:, col], dist, "ko", mfc="none", ms=3, label="Exp.")
+        e = z[:, col(exp_names, qty)]
+        a.plot(-e if qty == "uv" else e, dist, "ko", mfc="none", ms=3, label="Exp.")
         for label, (_, c) in cases.items():
             v = res[label]["prof"][zname]
-            cfd = v[:, 0] if qty == "u" else v[:, 2]
-            a.plot(sign * cfd / scale, dist, "-", color=c, lw=1.4, label=label)
+            if qty == "u":
+                a.plot(v[:, 0] / (u_ratio * U_inf), dist, "-", color=c, lw=1.4, label=label)
+            else:
+                a.plot(-v[:, 2] / (u_ratio * U_inf)**2, dist, "-", color=c, lw=1.4, label=label)
+            if nasa_kind in nasa[label]:
+                names, nz = nasa[label][nasa_kind]
+                if zname in nz:
+                    d = nz[zname]
+                    dn = np.hypot(d[:, 0] - d[0, 0], d[:, 1] - d[0, 1])
+                    vals = d[:, col(names, qty)]
+                    if qty == "uv" and np.nanmedian(vals) < 0:
+                        vals = -vals                 # plot −u'v' (positive)
+                    a.plot(vals, dn, "--", color=c, lw=1.0, label=f"NASA {label}")
         if qty == "u":
             a.axvline(0, color="k", lw=0.6)
         a.set(title=zname, xlabel=xlab)
         a.grid(True, alpha=0.3)
     axs[0].set_ylabel("distance from the wall / c")
     axs[0].set_ylim(0, 0.15)
-    axs[0].legend(fontsize=8)
+    axs[0].legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(root / "results" / fname, dpi=150)
 
-print(f"Saved: results/naca4412_cp.png, naca4412_profiles_u.png, naca4412_profiles_uv.png")
+print("\nSaved: results/naca4412_cp.png, naca4412_profiles_u.png, naca4412_profiles_uv.png")
