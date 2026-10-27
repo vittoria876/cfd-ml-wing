@@ -26,29 +26,38 @@ to an interactive tool for multi-element wings in ground effect.
 - [x] Comparison script: CL, CD and error vs Ladson ([compare_forces.py](scripts/compare_forces.py))
 - Turbulence models:
   - [x] k-ω SST: CL, CD, convergence behaviour, error vs Ladson
-  - [ ] Spalart–Allmaras
-  - [ ] k-ω SST with transition (kOmegaSSTLM)
+  - [x] Spalart–Allmaras
+  - [x] k-ω SST with transition (kOmegaSSTLM)
 - [x] Compare CL_max and the angle of stall with the experiment (SST)
-- [ ] Split drag into pressure and viscous parts vs α
-- [ ] Flow fields near stall (16–19°): separation location and growth
-- [ ] Cp distributions near stall
-- [ ] Look for correlations of the error with physical indicators
+- [x] Split drag into pressure and viscous parts vs α
+- [x] Flow fields near stall (16–19°): separation location and growth
+- [x] Cp distributions near stall
+- [x] Look for correlations of the error with physical indicators
       (first result for SST: CD error vs CL/CL_max)
-- [ ] Test the adverse pressure gradient hypothesis (CD error vs rear upper-surface dCp/dx)
-- [ ] Test whether the error trends transfer to another geometry (→ Phase 1c, NACA 4412)
-- [ ] Report: limits of RANS near stall and basis for the multi-fidelity correction
+- [x] Test the adverse pressure gradient hypothesis (CD error vs rear upper-surface dCp/dx)
+- [x] Test whether the error trends transfer to another geometry (→ Phase 1c, NACA 4412)
+- [x] Report: limits of RANS near stall and basis for the multi-fidelity correction
 
 ## Phase 1c: Cambered airfoil with trailing-edge separation (NACA 4412)
-- [ ] Test case and reference data from NASA TMR (NACA 4412 trailing-edge separation case):
+- [x] Test case and reference data from NASA TMR (NACA 4412 trailing-edge separation case):
       conditions, measured Cp, velocity profiles and separation location
-- [ ] Geometry script for the NACA 4412 (cambered, non-symmetric)
-- [ ] Generalise the C-grid mesh script to any airfoil coordinates
-- [ ] Mesh quality checks (cellVolumeRatio, non-orthogonality) and y⁺ verification
-- [ ] Simulations with the turbulence models from Phase 1b
-- [ ] Compare CL, CD, Cp and separation location with experiment and NASA's reference codes
-- [ ] Mesh independence check (at least medium vs fine)
-- [ ] Check whether the error trends from the NACA 0012 transfer to this geometry
-- [ ] Validation report
+- [x] Geometry script for the NACA 4412 (cambered, non-symmetric)
+- [x] Generalise the C-grid mesh script to any airfoil coordinates
+- [x] Mesh quality checks (cellVolumeRatio, non-orthogonality) and y⁺ verification
+- [x] Simulations with the turbulence models from Phase 1b
+- [x] Compare CL, CD, Cp and separation location with experiment and NASA's reference codes
+- [x] Mesh independence check (at least medium vs fine)
+- [x] Check whether the error trends from the NACA 0012 transfer to this geometry
+- [x] Validation report
+
+## Phase 1d: Drag error across airfoils (indicator test)
+- [ ] Digitise NACA 4412 polar with standard roughness (Abbott & von Doenhoff,
+      Re = 6 × 10⁶) with WebPlotDigitizer; note the digitising uncertainty
+- [ ] SST angle sweep on the NACA 4412 (medium mesh)
+- [ ] Test pressure recovery vs CL/CL_max as drag-error indicator on two airfoils
+- [ ] If promising: 2–3 more NACA airfoils from the same source (e.g. 0015/4415, 23012)
+- [ ] Independent check: S809 (NREL data, different design family)
+- [ ] Report
 
 ## Phase 2: Inverted wing in ground effect
 - [ ] Select reference experiment (Zerihan & Zhang, single element)
